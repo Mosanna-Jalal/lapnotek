@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { TotalsList } from "@/components/cart/cart-view";
 import { CtaLink } from "@/components/motion";
@@ -72,6 +73,8 @@ function OrderMissing({ id }: { id: string }) {
 
 async function OrderContent({ params }: Pick<PageProps<"/order/[id]">, "params">) {
   const { id } = await params;
+  // Orders are private and change over time, so look them up per request.
+  await connection();
   const order = await getOrder(decodeURIComponent(id));
   if (!order) return <OrderMissing id={decodeURIComponent(id).slice(0, 40)} />;
 

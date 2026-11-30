@@ -1,5 +1,5 @@
 import { randomInt } from "node:crypto";
-import { getDb } from "./mongodb";
+import { reportDbError, withDb } from "./mongodb";
 import type { Order } from "./types";
 
 /**
@@ -30,14 +30,13 @@ export function normalizeOrderId(input: string) {
 }
 
 export async function saveOrder(order: Order): Promise<"mongodb" | "memory"> {
-  const db = await getDb();
-  if (db) {
-    try {
-      await db.collection("orders").insertOne({ ...order, createdAtDate: new Date(order.createdAt) });
-      return "mongodb";
-    } catch (error) {
-      console.warn("[lapnotek] Could not save the order to MongoDB, keeping it in memory.", error);
-    }
+  try {
+    const saved = await withDb((db) =>
+      db.collection("orders").insertOne({ ...order, createdAtDate: new Date(order.createdAt) }),
+    );
+    if (saved) return "mongodb";
+  } catch (error) {
+    reportDbError(`save order ${order.id}, keeping it in memory`, error);
   }
   memoryStore().set(order.id, order);
   return "memory";
@@ -50,15 +49,13 @@ export async function getOrder(rawId: string): Promise<Order | null> {
   const fromMemory = memoryStore().get(id);
   if (fromMemory) return fromMemory;
 
-  const db = await getDb();
-  if (!db) return null;
   try {
-    const doc = await db
-      .collection("orders")
-      .findOne({ id }, { projection: { _id: 0, createdAtDate: 0 } });
+    const doc = await withDb((db) =>
+      db.collection("orders").findOne({ id }, { projection: { _id: 0, createdAtDate: 0 } }),
+    );
     return doc ? (JSON.parse(JSON.stringify(doc)) as Order) : null;
   } catch (error) {
-    console.warn("[lapnotek] Could not read the order from MongoDB.", error);
+    reportDbError("read an order", error);
     return null;
   }
 }

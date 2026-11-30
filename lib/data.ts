@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { CATALOG, COUPONS } from "./catalog";
-import { getDb } from "./mongodb";
+import { reportDbError, withDb } from "./mongodb";
 import type { Coupon, Product } from "./types";
 
 export type DataSource = "mongodb" | "demo";
@@ -9,6 +9,10 @@ interface CatalogResult {
   source: DataSource;
   products: Product[];
 }
+
+// Used if the database stops answering, so that a hiccup never swaps the real
+// stock and prices for the demo ones.
+const globalForCatalog = globalThis as typeof globalThis & { __lapnotekCatalog?: Product[] };
 
 /** Mongo documents can carry BSON types; cached values must be plain JSON. */
 function plain<T>(value: unknown): T {
@@ -24,18 +28,19 @@ async function loadCatalog(): Promise<CatalogResult> {
   cacheLife("minutes");
   cacheTag("products");
 
-  const db = await getDb();
-  if (db) {
-    try {
-      const docs = await db
-        .collection("products")
-        .find({}, { projection: { _id: 0 } })
-        .sort({ sort: 1 })
-        .toArray();
-      if (docs.length > 0) return { source: "mongodb", products: plain<Product[]>(docs) };
-    } catch (error) {
-      console.warn("[lapnotek] Could not read products from MongoDB.", error);
+  try {
+    const docs = await withDb((db) =>
+      db.collection("products").find({}, { projection: { _id: 0 } }).sort({ sort: 1 }).toArray(),
+    );
+    if (docs && docs.length > 0) {
+      const products = plain<Product[]>(docs);
+      globalForCatalog.__lapnotekCatalog = products;
+      return { source: "mongodb", products };
     }
+  } catch (error) {
+    reportDbError("read products", error);
+    const lastRead = globalForCatalog.__lapnotekCatalog;
+    if (lastRead) return { source: "mongodb", products: lastRead };
   }
   return { source: "demo", products: CATALOG };
 }
@@ -67,17 +72,19 @@ export async function findCoupon(code: string): Promise<Coupon | null> {
   const wanted = code.trim().toUpperCase();
   if (!wanted) return null;
 
-  const db = await getDb();
-  if (db) {
-    try {
-      const doc = await db
-        .collection("coupons")
-        .findOne({ code: wanted, active: { $ne: false } }, { projection: { _id: 0, active: 0 } });
-      if (doc) return plain<Coupon>(doc);
-      if ((await db.collection("coupons").estimatedDocumentCount()) > 0) return null;
-    } catch (error) {
-      console.warn("[lapnotek] Could not read coupons from MongoDB.", error);
-    }
+  try {
+    const found = await withDb(async (db) => {
+      const coupons = db.collection("coupons");
+      const doc = await coupons.findOne(
+        { code: wanted, active: { $ne: false } },
+        { projection: { _id: 0, active: 0 } },
+      );
+      return { doc, seeded: doc !== null || (await coupons.estimatedDocumentCount()) > 0 };
+    });
+    if (found?.doc) return plain<Coupon>(found.doc);
+    if (found?.seeded) return null;
+  } catch (error) {
+    reportDbError("check a coupon", error);
   }
   return COUPONS.find((c) => c.code === wanted) ?? null;
 }
@@ -148,17 +155,16 @@ export async function getPublicCoupons(): Promise<Coupon[]> {
   cacheLife("minutes");
   cacheTag("coupons");
 
-  const db = await getDb();
-  if (db) {
-    try {
-      const docs = await db
+  try {
+    const docs = await withDb((db) =>
+      db
         .collection("coupons")
         .find({ active: { $ne: false } }, { projection: { _id: 0, active: 0 } })
-        .toArray();
-      if (docs.length > 0) return plain<Coupon[]>(docs);
-    } catch (error) {
-      console.warn("[lapnotek] Could not read coupons from MongoDB.", error);
-    }
+        .toArray(),
+    );
+    if (docs && docs.length > 0) return plain<Coupon[]>(docs);
+  } catch (error) {
+    reportDbError("read coupons", error);
   }
   return COUPONS;
 }

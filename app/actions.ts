@@ -7,7 +7,7 @@ import type {
   PlaceOrderResult,
 } from "@/lib/action-types";
 import { findCoupon, getProducts } from "@/lib/data";
-import { getDb } from "@/lib/mongodb";
+import { reportDbError, withDb } from "@/lib/mongodb";
 import { newOrderId, saveOrder } from "@/lib/orders";
 import {
   computeTotals,
@@ -197,10 +197,9 @@ export async function submitEnquiryAction(_prev: FormState, formData: FormData):
   }
 
   const reference = `SR-${newOrderId().slice(4, 8)}`;
-  const db = await getDb();
-  if (db) {
-    try {
-      await db.collection("enquiries").insertOne({
+  try {
+    await withDb((db) =>
+      db.collection("enquiries").insertOne({
         reference,
         type,
         name,
@@ -210,10 +209,10 @@ export async function submitEnquiryAction(_prev: FormState, formData: FormData):
         message,
         status: "new",
         createdAt: new Date(),
-      });
-    } catch (error) {
-      console.warn("[lapnotek] Could not save the enquiry to MongoDB.", error);
-    }
+      }),
+    );
+  } catch (error) {
+    reportDbError(`save enquiry ${reference}`, error);
   }
 
   return {
@@ -228,15 +227,14 @@ export async function subscribeAction(_prev: FormState, formData: FormData): Pro
     return { status: "error", message: "Enter a valid email address." };
   }
 
-  const db = await getDb();
-  if (db) {
-    try {
-      await db
+  try {
+    await withDb((db) =>
+      db
         .collection("subscribers")
-        .updateOne({ email }, { $setOnInsert: { email, createdAt: new Date() } }, { upsert: true });
-    } catch (error) {
-      console.warn("[lapnotek] Could not save the subscriber to MongoDB.", error);
-    }
+        .updateOne({ email }, { $setOnInsert: { email, createdAt: new Date() } }, { upsert: true }),
+    );
+  } catch (error) {
+    reportDbError("save a subscriber", error);
   }
 
   return { status: "success", message: "You are on the list. Watch your inbox for fresh arrivals." };

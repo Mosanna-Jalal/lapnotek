@@ -44,13 +44,13 @@ catalogue; connect MongoDB and MapTiler when you are ready.
 
 Catalogue reads are cached with a one-minute lifetime (`cacheLife("minutes")` in
 `lib/data.ts`), so an edit made in Compass should appear once the cache
-refreshes, without a redeploy. If the database is not configured or cannot be
-reached, the site falls back to the demo catalogue and keeps orders in memory
-until the server restarts.
+refreshes, without a redeploy.
 
-The MongoDB code has been type-checked and reviewed but not yet run against the
-live cluster, so run `npm run seed`, place a test order and confirm it appears
-in the `orders` collection.
+Every database call goes through `withDb` in `lib/mongodb.ts`, which gives up
+after 8 seconds. If the database does not answer, the site shows the last
+catalogue it read (or the demo one if it never read any), and new orders are
+kept in memory until the server restarts. A `[lapnotek] Could not …` line in the
+server log says when that happens.
 
 ## Connect the map
 
