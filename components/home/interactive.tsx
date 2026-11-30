@@ -55,13 +55,13 @@ export function FeaturedTabs({ products }: { products: ProductSummary[] }) {
             onClick={() => setTab(t.id)}
             className={cx(
               "relative shrink-0 rounded-full px-5 py-2.5 text-[15px] font-medium transition-colors",
-              tab === t.id ? "text-ink" : "text-fog hover:text-snow",
+              tab === t.id ? "text-white" : "text-muted hover:text-ink",
             )}
           >
             {tab === t.id && (
               <motion.span
                 layoutId="featured-pill"
-                className="absolute inset-0 rounded-full bg-lime"
+                className="absolute inset-0 rounded-full bg-brand"
                 transition={{ type: "spring", stiffness: 380, damping: 32 }}
               />
             )}
@@ -126,7 +126,7 @@ export function Countdown() {
       {parts.map((part) => (
         <div
           key={part.label}
-          className="w-16 rounded-2xl border border-line-strong bg-ink/60 py-2.5 text-center backdrop-blur"
+          className="w-16 rounded-xl border border-line bg-canvas py-2.5 text-center"
         >
           <div className="relative h-8 overflow-hidden text-2xl font-semibold tabular-nums">
             <AnimatePresence mode="popLayout" initial={false}>
@@ -142,7 +142,7 @@ export function Countdown() {
               </motion.span>
             </AnimatePresence>
           </div>
-          <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-mist">
+          <div className="font-semibold text-[11px] uppercase tracking-wider text-subtle">
             {part.label}
           </div>
         </div>
@@ -160,13 +160,13 @@ export function SavingsBars({ price, mrp }: { price: number; mrp: number }) {
   return (
     <div ref={ref} className="space-y-4">
       <div>
-        <div className="flex justify-between text-sm text-fog">
+        <div className="flex justify-between text-sm text-muted">
           <span>Brand new</span>
           <span className="tabular-nums line-through">{formatINR(mrp)}</span>
         </div>
-        <div className="mt-2 h-3 overflow-hidden rounded-full bg-white/10">
+        <div className="mt-2 h-3 overflow-hidden rounded-full bg-black/[0.06]">
           <motion.div
-            className="h-full rounded-full bg-white/35"
+            className="h-full rounded-full bg-black/20"
             initial={{ width: 0 }}
             animate={{ width: inView ? "100%" : 0 }}
             transition={{ duration: 1.1, ease: EASE }}
@@ -175,12 +175,12 @@ export function SavingsBars({ price, mrp }: { price: number; mrp: number }) {
       </div>
       <div>
         <div className="flex justify-between text-sm">
-          <span className="font-medium text-lime">Lapnotek certified</span>
+          <span className="font-medium text-brand">Lapnotek certified</span>
           <span className="font-semibold tabular-nums">{formatINR(price)}</span>
         </div>
-        <div className="mt-2 h-3 overflow-hidden rounded-full bg-white/10">
+        <div className="mt-2 h-3 overflow-hidden rounded-full bg-black/[0.06]">
           <motion.div
-            className="h-full rounded-full bg-lime"
+            className="h-full rounded-full bg-brand"
             initial={{ width: 0 }}
             animate={{ width: inView ? `${ratio * 100}%` : 0 }}
             transition={{ duration: 1.1, delay: 0.25, ease: EASE }}
@@ -205,7 +205,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
               aria-expanded={isOpen}
               aria-controls={`faq-panel-${i}`}
               id={`faq-button-${i}`}
-              className="flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-medium tracking-tight transition-colors hover:text-lime sm:text-xl"
+              className="flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-medium tracking-tight transition-colors hover:text-brand sm:text-xl"
             >
               {item.q}
               <motion.span
@@ -213,7 +213,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
                 transition={{ duration: 0.3 }}
                 className={cx(
                   "grid size-9 shrink-0 place-items-center rounded-full border",
-                  isOpen ? "border-lime bg-lime text-ink" : "border-line-strong text-snow",
+                  isOpen ? "border-brand bg-brand text-white" : "border-line-strong text-ink",
                 )}
               >
                 <ChevronGlyph size={16} />
@@ -231,7 +231,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
                   transition={{ duration: 0.4, ease: EASE }}
                   className="overflow-hidden"
                 >
-                  <p className="max-w-2xl pb-6 leading-relaxed text-fog">{item.a}</p>
+                  <p className="max-w-2xl pb-6 leading-relaxed text-muted">{item.a}</p>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -250,10 +250,10 @@ export function NewsletterForm() {
       <motion.p
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="flex items-center gap-3 rounded-full border border-lime/40 bg-lime/10 px-5 py-4 text-lime"
+        className="flex items-center gap-3 rounded-full border border-line bg-canvas px-5 py-4 text-ink"
         role="status"
       >
-        <span className="grid size-7 place-items-center rounded-full bg-lime text-ink">
+        <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand text-white">
           <CheckGlyph size={14} />
         </span>
         {state.message}
@@ -276,14 +276,14 @@ export function NewsletterForm() {
           placeholder="you@example.com"
           aria-invalid={state.status === "error"}
           aria-describedby={state.status === "error" ? "newsletter-error" : undefined}
-          className="h-14 flex-1 rounded-full border border-line-strong bg-ink/60 px-6 outline-none transition-colors placeholder:text-mist focus:border-lime"
+          className="h-14 flex-1 rounded-full border border-line-strong bg-canvas px-6 outline-none transition-colors placeholder:text-subtle focus:border-brand aria-[invalid=true]:border-danger"
         />
         <button type="submit" disabled={pending} className={buttonClass("primary", "lg")}>
           {pending ? "Adding you…" : "Notify me"}
         </button>
       </div>
       {state.status === "error" && (
-        <p id="newsletter-error" className="mt-3 pl-6 text-sm text-ember" role="alert">
+        <p id="newsletter-error" className="mt-3 pl-6 text-sm text-danger" role="alert">
           {state.message}
         </p>
       )}

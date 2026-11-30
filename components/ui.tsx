@@ -96,9 +96,9 @@ export function Rating({
   className?: string;
 }) {
   return (
-    <span className={cx("inline-flex items-center gap-1.5 text-sm text-fog", className)}>
-      <StarGlyph className="text-lime" />
-      <span className="font-medium text-snow tabular-nums">{value.toFixed(1)}</span>
+    <span className={cx("inline-flex items-center gap-1.5 text-sm text-muted", className)}>
+      <StarGlyph className="text-star" />
+      <span className="font-medium text-ink tabular-nums">{value.toFixed(1)}</span>
       {count !== undefined && <span className="tabular-nums">({count.toLocaleString("en-IN")})</span>}
     </span>
   );
@@ -112,10 +112,10 @@ const GRADE_COPY: Record<Grade, string> = {
 
 export function GradeBadge({ grade, withLabel = false }: { grade: Grade; withLabel?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-ink/70 px-2.5 py-1 text-[11px] font-medium tracking-wide text-snow backdrop-blur">
-      <span className="size-1.5 rounded-full bg-lime" />
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-white/90 px-2.5 py-1 text-[11px] font-medium tracking-wide text-ink backdrop-blur">
+      <span className="size-1.5 rounded-full bg-brand" />
       Grade {grade}
-      {withLabel && <span className="text-fog">· {GRADE_COPY[grade]}</span>}
+      {withLabel && <span className="text-muted">· {GRADE_COPY[grade]}</span>}
     </span>
   );
 }
@@ -135,31 +135,22 @@ export function PriceTag({
   const main = size === "lg" ? "text-4xl sm:text-5xl" : size === "md" ? "text-xl" : "text-base";
   return (
     <span className={cx("inline-flex flex-wrap items-baseline gap-x-2.5 gap-y-1", className)}>
-      <span className={cx("font-semibold tracking-tight text-snow tabular-nums", main)}>
+      <span className={cx("font-semibold tracking-tight text-ink tabular-nums", main)}>
         {formatINR(price)}
       </span>
       {off > 0 && (
         <>
-          <span className="text-sm text-mist line-through tabular-nums">{formatINR(mrp)}</span>
-          <span className="text-sm font-medium text-lime tabular-nums">{off}% off</span>
+          <span className="text-sm text-subtle line-through tabular-nums">{formatINR(mrp)}</span>
+          <span className="text-sm font-medium text-sale tabular-nums">{off}% off</span>
         </>
       )}
     </span>
   );
 }
 
+/** The short label above a section heading. */
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <p
-      className={cx(
-        "inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-lime",
-        className,
-      )}
-    >
-      <span className="h-px w-6 bg-lime/60" />
-      {children}
-    </p>
-  );
+  return <p className={cx("text-sm font-semibold text-brand", className)}>{children}</p>;
 }
 
 export function SectionHeading({
@@ -177,27 +168,27 @@ export function SectionHeading({
 }) {
   return (
     <div className={cx("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
-      <Eyebrow className={align === "center" ? "justify-center" : undefined}>{eyebrow}</Eyebrow>
-      <h2 className="mt-4 text-balance text-3xl font-semibold leading-[1.08] tracking-tight sm:text-4xl lg:text-5xl">
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2 className="mt-3 text-balance text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl lg:text-[2.75rem]">
         {title}
       </h2>
-      {lead && <p className="mt-4 text-pretty text-base leading-relaxed text-fog sm:text-lg">{lead}</p>}
+      {lead && <p className="mt-4 text-pretty text-base leading-relaxed text-muted sm:text-lg">{lead}</p>}
     </div>
   );
 }
 
 export const buttonStyles = {
   base: "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100",
-  primary: "bg-lime text-ink hover:bg-white",
-  ghost: "border border-line-strong text-snow hover:border-snow/40 hover:bg-white/5",
-  dark: "border border-line bg-ink-3 text-snow hover:border-line-strong hover:bg-ink-4",
+  primary: "bg-brand text-white hover:bg-brand-strong",
+  ghost: "border border-line-strong bg-canvas text-ink hover:border-ink/30 hover:bg-surface",
+  secondary: "border border-line bg-surface text-ink hover:border-line-strong hover:bg-surface-2",
   md: "h-12 px-6 text-[15px]",
   sm: "h-10 px-4 text-sm",
   lg: "h-14 px-8 text-base",
 };
 
 export function buttonClass(
-  variant: "primary" | "ghost" | "dark" = "primary",
+  variant: "primary" | "ghost" | "secondary" = "primary",
   size: "sm" | "md" | "lg" = "md",
   extra?: string,
 ) {
@@ -240,7 +231,7 @@ export function Monogram({ name, className }: { name: string; className?: string
   return (
     <span
       className={cx(
-        "grid size-10 shrink-0 place-items-center rounded-full border border-line-strong bg-ink-4 text-sm font-medium text-lime",
+        "grid size-10 shrink-0 place-items-center rounded-full border border-line-strong bg-surface-2 text-sm font-medium text-brand",
         className,
       )}
       aria-hidden="true"

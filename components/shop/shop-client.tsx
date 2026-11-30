@@ -96,18 +96,18 @@ function Check({
   count?: number;
 }) {
   return (
-    <label className="flex cursor-pointer items-center gap-3 rounded-xl px-2 py-2 text-[15px] transition-colors hover:bg-white/5">
+    <label className="flex cursor-pointer items-center gap-3 rounded-xl px-2 py-2 text-[15px] transition-colors hover:bg-black/[0.04]">
       <input type="checkbox" checked={checked} onChange={onChange} className="peer sr-only" />
       <span
         className={cx(
-          "grid size-5 shrink-0 place-items-center rounded-md border transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-lime",
-          checked ? "border-lime bg-lime text-ink" : "border-line-strong",
+          "grid size-5 shrink-0 place-items-center rounded-md border transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand",
+          checked ? "border-brand bg-brand text-white" : "border-line-strong",
         )}
       >
         {checked && <CheckGlyph size={13} strokeWidth={3} />}
       </span>
-      <span className={cx("flex-1", checked ? "text-snow" : "text-fog")}>{children}</span>
-      {count !== undefined && <span className="text-sm text-mist tabular-nums">{count}</span>}
+      <span className={cx("flex-1", checked ? "text-ink" : "text-muted")}>{children}</span>
+      {count !== undefined && <span className="text-sm text-subtle tabular-nums">{count}</span>}
     </label>
   );
 }
@@ -115,7 +115,7 @@ function Check({
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <fieldset className="border-t border-line py-5 first:border-t-0 first:pt-0">
-      <legend className="float-left mb-3 w-full font-mono text-[11px] uppercase tracking-[0.2em] text-mist">
+      <legend className="float-left mb-3 w-full font-semibold text-xs uppercase tracking-wider text-subtle">
         {title}
       </legend>
       <div className="clear-both">{children}</div>
@@ -200,14 +200,14 @@ export function ShopClient({ products }: { products: ProductSummary[] }) {
   const panel = (
     <>
       <Group title="Search">
-        <label className="flex h-11 items-center gap-2.5 rounded-full border border-line-strong bg-ink-3 px-4 focus-within:border-lime">
-          <SearchIcon size={16} className="text-mist" />
+        <label className="flex h-11 items-center gap-2.5 rounded-full border border-line-strong bg-canvas px-4 focus-within:border-brand">
+          <SearchIcon size={16} className="text-subtle" />
           <span className="sr-only">Search within results</span>
           <input
             value={filters.q}
             onChange={(e) => update({ q: e.target.value })}
             placeholder="Model, brand, spec…"
-            className="w-full bg-transparent text-[15px] outline-none placeholder:text-mist"
+            className="w-full bg-transparent text-[15px] outline-none placeholder:text-subtle"
           />
         </label>
       </Group>
@@ -236,8 +236,8 @@ export function ShopClient({ products }: { products: ProductSummary[] }) {
               className={cx(
                 "rounded-full border px-3.5 py-1.5 text-sm transition-colors",
                 filters.use === use.id
-                  ? "border-lime bg-lime text-ink"
-                  : "border-line-strong text-fog hover:text-snow",
+                  ? "border-brand bg-brand text-white"
+                  : "border-line-strong text-muted hover:text-ink",
               )}
             >
               {use.label}
@@ -263,7 +263,7 @@ export function ShopClient({ products }: { products: ProductSummary[] }) {
       <Group title="Budget">
         <div className="px-1">
           <div className="flex items-baseline justify-between text-sm">
-            <span className="text-fog">Up to</span>
+            <span className="text-muted">Up to</span>
             <span className="text-base font-medium tabular-nums">
               {formatINR(filters.max ?? ceiling)}
             </span>
@@ -279,7 +279,7 @@ export function ShopClient({ products }: { products: ProductSummary[] }) {
               const value = Number(e.target.value);
               update({ max: value >= ceiling ? null : value });
             }}
-            className="mt-3 w-full accent-lime"
+            className="mt-3 w-full accent-brand"
           />
         </div>
       </Group>
@@ -310,18 +310,18 @@ export function ShopClient({ products }: { products: ProductSummary[] }) {
               onClick={() => update({ category: c.id, brands: [], grades: [] })}
               className={cx(
                 "relative shrink-0 rounded-full px-5 py-2.5 text-[15px] font-medium transition-colors",
-                active ? "text-ink" : "text-fog hover:text-snow",
+                active ? "text-white" : "text-muted hover:text-ink",
               )}
             >
               {active && (
                 <motion.span
                   layoutId="shop-category-pill"
-                  className="absolute inset-0 rounded-full bg-lime"
+                  className="absolute inset-0 rounded-full bg-brand"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
                 />
               )}
               <span className="relative">
-                {c.label} <span className={active ? "text-ink/60" : "text-mist"}>{count}</span>
+                {c.label} <span className={active ? "text-white/70" : "text-subtle"}>{count}</span>
               </span>
             </button>
           );
@@ -335,30 +335,30 @@ export function ShopClient({ products }: { products: ProductSummary[] }) {
 
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <p className="text-fog" aria-live="polite">
-              <span className="font-medium text-snow tabular-nums">{results.length}</span>{" "}
+            <p className="text-muted" aria-live="polite">
+              <span className="font-medium text-ink tabular-nums">{results.length}</span>{" "}
               {results.length === 1 ? "product" : "products"}
             </p>
 
             <button
               type="button"
               onClick={() => setSheetOpen(true)}
-              className={buttonClass("dark", "sm", "lg:hidden")}
+              className={buttonClass("secondary", "sm", "lg:hidden")}
             >
               <FilterGlyph size={16} /> Filters
               {chips.length > 0 && (
-                <span className="grid size-5 place-items-center rounded-full bg-lime text-[11px] font-semibold text-ink">
+                <span className="grid size-5 place-items-center rounded-full bg-brand text-[11px] font-semibold text-white">
                   {chips.length}
                 </span>
               )}
             </button>
 
-            <label className="ml-auto flex items-center gap-2 text-sm text-fog">
+            <label className="ml-auto flex items-center gap-2 text-sm text-muted">
               <span className="hidden sm:inline">Sort by</span>
               <select
                 value={filters.sort}
                 onChange={(e) => update({ sort: e.target.value as SortId })}
-                className="h-10 rounded-full border border-line-strong bg-ink-3 px-4 text-snow outline-none focus:border-lime"
+                className="h-10 rounded-full border border-line-strong bg-canvas px-4 text-ink outline-none focus:border-brand"
               >
                 {SORTS.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -382,25 +382,25 @@ export function ShopClient({ products }: { products: ProductSummary[] }) {
                     exit={{ opacity: 0, scale: 0.8 }}
                     onClick={chip.clear}
                     aria-label={`Remove filter ${chip.label}`}
-                    className="flex items-center gap-1.5 rounded-full border border-lime/40 bg-lime/10 py-1.5 pl-3 pr-2 text-sm text-lime hover:bg-lime/20"
+                    className="flex items-center gap-1.5 rounded-full border border-brand/40 bg-brand/10 py-1.5 pl-3 pr-2 text-sm text-brand hover:bg-brand/15"
                   >
                     {chip.label} <CloseGlyph size={13} />
                   </motion.button>
                 ))}
               </AnimatePresence>
-              <button type="button" onClick={reset} className="px-2 text-sm text-fog underline-offset-4 hover:text-snow hover:underline">
+              <button type="button" onClick={reset} className="px-2 text-sm text-muted underline-offset-4 hover:text-ink hover:underline">
                 Clear all
               </button>
             </div>
           )}
 
           {results.length === 0 ? (
-            <div className="mt-10 rounded-[32px] border border-line bg-ink-2 px-6 py-20 text-center">
-              <span className="mx-auto grid size-16 place-items-center rounded-full border border-line-strong text-lime">
+            <div className="mt-10 rounded-3xl border border-line bg-surface px-6 py-20 text-center">
+              <span className="mx-auto grid size-16 place-items-center rounded-full border border-line-strong text-brand">
                 <SearchIcon size={28} loop />
               </span>
               <p className="mt-6 text-2xl font-medium tracking-tight">Nothing matches those filters</p>
-              <p className="mx-auto mt-2 max-w-sm text-fog">
+              <p className="mx-auto mt-2 max-w-sm text-muted">
                 Stock changes every day. Loosen a filter, or tell us what you need and we will source it.
               </p>
               <button type="button" onClick={reset} className={buttonClass("primary", "md", "mt-7")}>
@@ -434,14 +434,14 @@ export function ShopClient({ products }: { products: ProductSummary[] }) {
             <motion.button
               type="button"
               aria-label="Close filters"
-              className="absolute inset-0 cursor-default bg-ink/70 backdrop-blur-sm"
+              className="absolute inset-0 cursor-default bg-black/30 backdrop-blur-sm"
               onClick={() => setSheetOpen(false)}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
             />
             <motion.div
-              className="absolute inset-x-0 bottom-0 flex max-h-[85vh] flex-col rounded-t-[32px] border-t border-line-strong bg-ink-2"
+              className="absolute inset-x-0 bottom-0 flex max-h-[85vh] flex-col rounded-t-3xl border-t border-line bg-canvas shadow-2xl shadow-black/15"
               initial={{ y: "100%" }}
               animate={{ y: 0 }}
               exit={{ y: "100%" }}

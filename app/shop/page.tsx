@@ -52,9 +52,9 @@ export default function ShopPage({ searchParams }: PageProps<"/shop">) {
       <header className="max-w-3xl">
         <Eyebrow>The shelf</Eyebrow>
         <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.02] tracking-tight sm:text-6xl">
-          Certified machines, <span className="accent">ready today.</span>
+          Certified machines, ready today.
         </h1>
-        <p className="mt-4 text-lg text-fog">
+        <p className="mt-4 text-lg text-muted">
           Every listing is a real unit that has passed our bench. Filter by what matters to you.
         </p>
       </header>

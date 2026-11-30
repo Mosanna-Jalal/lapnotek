@@ -15,23 +15,23 @@ export default function TrackPage() {
       <div className="mx-auto max-w-2xl">
         <Eyebrow>Order tracking</Eyebrow>
         <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.02] tracking-tight sm:text-6xl">
-          Where is my <span className="accent">laptop?</span>
+          Where is my laptop?
         </h1>
-        <p className="mt-4 text-lg text-fog">
+        <p className="mt-4 text-lg text-muted">
           Enter the order ID from your confirmation screen to see every step, from our bench to your
           door.
         </p>
 
-        <div className="mt-10 rounded-[32px] border border-line bg-ink-2 p-6 sm:p-8">
+        <div className="mt-10 rounded-3xl border border-line bg-surface p-6 sm:p-8">
           <TrackForm />
         </div>
 
         <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <IconHover as="li" className="flex gap-4 rounded-3xl border border-line p-5">
-            <TruckIcon size={24} className="mt-0.5 text-lime" />
+          <IconHover as="li" className="flex gap-4 rounded-2xl border border-line p-5">
+            <TruckIcon size={24} className="mt-0.5 text-brand" />
             <span>
               <span className="block font-medium">Delivery timelines</span>
-              <span className="block text-sm text-fog">
+              <span className="block text-sm text-muted">
                 Same day in {site.address.city}, 1–2 days across Bihar and Jharkhand, 3–6 days
                 elsewhere.
               </span>
@@ -40,12 +40,12 @@ export default function TrackPage() {
           <IconHover as="li">
             <a
               href={`tel:${site.phones[1].tel}`}
-              className="flex h-full gap-4 rounded-3xl border border-line p-5 transition-colors hover:border-lime/40"
+              className="flex h-full gap-4 rounded-2xl border border-line p-5 transition-colors hover:border-brand/40"
             >
-              <PhoneIcon size={24} className="mt-0.5 text-lime" />
+              <PhoneIcon size={24} className="mt-0.5 text-brand" />
               <span>
                 <span className="block font-medium">Prefer to talk?</span>
-                <span className="block text-sm text-fog">
+                <span className="block text-sm text-muted">
                   Support {site.phones[1].display}, {site.hours.open} – {site.hours.close}
                 </span>
               </span>

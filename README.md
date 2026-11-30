@@ -69,6 +69,7 @@ the Gewal Bigha area.
 
 | Path                         | What it is                                                     |
 | ---------------------------- | -------------------------------------------------------------- |
+| `app/globals.css`            | Colour palette and fonts                                       |
 | `lib/site.ts`                | Business details: address, phones, hours, rating, policy copy  |
 | `lib/catalog.ts`             | Demo products and coupons (the seed source)                    |
 | `lib/pricing.ts`             | Warranty plans, delivery options, fees and the totals maths    |
@@ -80,7 +81,7 @@ the Gewal Bigha area.
 
 ## What is real and what is demo
 
-Real, taken from lapnotek.com and the Google Business listing: the name,
+Real, taken from lapnotek.com and the Google Business listing: the name, logo,
 address, phone numbers, email addresses, store hours, payment methods and the
 Google rating.
 

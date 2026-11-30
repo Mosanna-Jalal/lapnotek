@@ -21,7 +21,7 @@ export function QtyStepper({
 }) {
   const max = Math.min(stock, MAX_QTY_PER_LINE);
   const button = cx(
-    "grid place-items-center rounded-full text-snow transition-colors hover:bg-white/10 disabled:text-mist disabled:hover:bg-transparent",
+    "grid place-items-center rounded-full text-ink transition-colors hover:bg-black/[0.06] disabled:text-subtle disabled:hover:bg-transparent",
     size === "sm" ? "size-7" : "size-9",
   );
   return (
@@ -29,7 +29,7 @@ export function QtyStepper({
       role="group"
       aria-label={`Quantity for ${label}`}
       className={cx(
-        "inline-flex items-center rounded-full border border-line-strong bg-ink-3",
+        "inline-flex items-center rounded-full border border-line-strong bg-surface",
         size === "sm" ? "gap-0.5 p-0.5" : "gap-1 p-1",
       )}
     >

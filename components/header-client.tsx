@@ -14,7 +14,6 @@ import {
   ArrowIcon,
   CartIcon,
   HeartIcon,
-  LaptopIcon,
   PhoneIcon,
   SearchIcon,
   useHover,
@@ -32,22 +31,18 @@ const NAV = [
 
 const POPULAR = ["MacBook", "ThinkPad", "Dell Latitude", "Gaming", "Monitor"];
 
-export function Logo({ onClick }: { onClick?: () => void }) {
-  const [hovered, bind] = useHover();
+/** The real Lapnotek wordmark, taken from lapnotek.com. */
+export function Logo({ onClick, className }: { onClick?: () => void; className?: string }) {
   return (
-    <Link
-      href="/"
-      {...bind}
-      onClick={onClick}
-      className="flex items-center gap-2.5"
-      aria-label={`${site.name} home`}
-    >
-      <span className="grid size-9 place-items-center rounded-xl bg-lime text-ink">
-        <LaptopIcon active={hovered} size={20} strokeWidth={1.9} />
-      </span>
-      <span className="text-[19px] font-semibold tracking-tight">
-        lapnotek<span className="text-lime">.</span>
-      </span>
+    <Link href="/" onClick={onClick} className={cx("flex shrink-0 items-center", className)}>
+      <Image
+        src="/media/brand/lapnotek-logo.webp"
+        alt={`${site.name} home`}
+        width={345}
+        height={64}
+        loading="eager"
+        className="h-7 w-auto sm:h-8"
+      />
     </Link>
   );
 }
@@ -82,7 +77,7 @@ function IconButton({
       onClick={onClick}
       aria-label={label}
       className={cx(
-        "relative grid size-11 place-items-center rounded-full border border-line text-snow transition-colors hover:border-line-strong hover:bg-white/5",
+        "relative grid size-11 place-items-center rounded-full border border-line text-ink transition-colors hover:border-line-strong hover:bg-black/[0.04]",
         className,
       )}
     >
@@ -101,7 +96,7 @@ function CountBadge({ count }: { count: number }) {
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.3, opacity: 0 }}
           transition={{ type: "spring", stiffness: 520, damping: 22 }}
-          className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-lime px-1 text-[11px] font-semibold text-ink tabular-nums"
+          className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-brand px-1 text-[11px] font-semibold text-white tabular-nums"
         >
           {count}
         </motion.span>
@@ -152,30 +147,30 @@ function SearchOverlay({ index }: { index: ProductSummary[] }) {
       <button
         type="button"
         aria-label="Close search"
-        className="absolute inset-0 cursor-default bg-ink/80 backdrop-blur-md"
+        className="absolute inset-0 cursor-default bg-black/30 backdrop-blur-sm"
         onClick={close}
       />
       <motion.div
-        className="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-line-strong bg-ink-2 shadow-2xl shadow-black/60"
+        className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-line bg-canvas shadow-2xl shadow-black/15"
         initial={{ y: -24, scale: 0.97 }}
         animate={{ y: 0, scale: 1 }}
         exit={{ y: -16, scale: 0.98 }}
         transition={{ type: "spring", stiffness: 380, damping: 30 }}
       >
         <form onSubmit={submit} className="flex items-center gap-3 border-b border-line px-5">
-          <SearchIcon size={20} className="text-fog" loop />
+          <SearchIcon size={20} className="text-muted" loop />
           <input
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search laptops, brands, accessories…"
             aria-label="Search products"
-            className="h-16 w-full bg-transparent text-lg outline-none placeholder:text-mist"
+            className="h-16 w-full bg-transparent text-lg outline-none placeholder:text-subtle"
           />
           <button
             type="button"
             onClick={close}
-            className="rounded-md border border-line px-2 py-1 font-mono text-[11px] text-fog hover:text-snow"
+            className="rounded-md border border-line px-2 py-1 font-mono text-[11px] text-muted hover:text-ink"
           >
             ESC
           </button>
@@ -189,18 +184,18 @@ function SearchOverlay({ index }: { index: ProductSummary[] }) {
                   key={term}
                   type="button"
                   onClick={() => setQuery(term)}
-                  className="rounded-full border border-line px-3 py-1.5 text-sm text-fog transition-colors hover:border-lime/50 hover:text-snow"
+                  className="rounded-full border border-line px-3 py-1.5 text-sm text-muted transition-colors hover:border-brand/50 hover:text-ink"
                 >
                   {term}
                 </button>
               ))}
             </div>
           )}
-          <p className="px-2 pb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-mist">
+          <p className="px-2 pb-2 font-semibold text-xs uppercase tracking-wider text-subtle">
             {query ? `${results.length} result${results.length === 1 ? "" : "s"}` : "Popular right now"}
           </p>
           {results.length === 0 ? (
-            <p className="px-2 py-8 text-center text-fog">
+            <p className="px-2 py-8 text-center text-muted">
               Nothing matches “{query}”. Try a brand like HP or Dell.
             </p>
           ) : (
@@ -211,14 +206,14 @@ function SearchOverlay({ index }: { index: ProductSummary[] }) {
                     href={`/product/${p.slug}`}
                     prefetch
                     onClick={close}
-                    className="flex items-center gap-4 rounded-2xl p-2 transition-colors hover:bg-white/5"
+                    className="flex items-center gap-4 rounded-2xl p-2 transition-colors hover:bg-black/[0.04]"
                   >
-                    <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-ink-3">
+                    <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-surface">
                       <Image src={p.image} alt="" fill sizes="56px" className="object-cover" />
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-medium">{p.name}</span>
-                      <span className="block truncate text-sm text-fog">{p.variantLabel}</span>
+                      <span className="block truncate text-sm text-muted">{p.variantLabel}</span>
                     </span>
                     <span className="font-medium tabular-nums">{formatINR(p.price)}</span>
                   </Link>
@@ -235,7 +230,7 @@ function SearchOverlay({ index }: { index: ProductSummary[] }) {
 function MobileMenu() {
   return (
     <motion.div
-      className="fixed inset-0 z-40 flex flex-col bg-ink px-5 pb-8 pt-24 lg:hidden"
+      className="fixed inset-0 z-40 flex flex-col bg-canvas px-5 pb-8 pt-24 lg:hidden"
       initial={{ opacity: 0, y: -16 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -16 }}
@@ -260,18 +255,18 @@ function MobileMenu() {
                 className="flex items-center justify-between py-4 text-2xl font-medium tracking-tight"
               >
                 {item.label}
-                <ArrowIcon size={20} className="text-fog" />
+                <ArrowIcon size={20} className="text-muted" />
               </Link>
             </motion.li>
           ))}
         </ul>
       </nav>
-      <div className="mt-auto space-y-2 text-fog">
-        <Link href="/track" onClick={ui.closeMenu} className="block py-1 text-snow">
+      <div className="mt-auto space-y-2 text-muted">
+        <Link href="/track" onClick={ui.closeMenu} className="block py-1 text-ink">
           Track an order
         </Link>
         <a href={`tel:${site.phones[0].tel}`} className="flex items-center gap-2 py-1">
-          <PhoneIcon size={18} className="text-lime" /> {site.phones[0].display}
+          <PhoneIcon size={18} className="text-brand" /> {site.phones[0].display}
         </a>
         <p className="text-sm">
           {site.hours.label}, {site.hours.open} – {site.hours.close}
@@ -324,7 +319,7 @@ export function HeaderClient({ index }: { index: ProductSummary[] }) {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="rounded-full px-3.5 py-2 text-[15px] text-fog transition-colors hover:bg-white/5 hover:text-snow"
+                    className="rounded-full px-3.5 py-2 text-[15px] text-muted transition-colors hover:bg-black/[0.04] hover:text-ink"
                   >
                     {item.label}
                   </Link>
@@ -337,7 +332,7 @@ export function HeaderClient({ index }: { index: ProductSummary[] }) {
             <button
               type="button"
               onClick={ui.openSearch}
-              className="hidden h-11 items-center gap-3 rounded-full border border-line pl-4 pr-3 text-sm text-fog transition-colors hover:border-line-strong hover:text-snow md:flex"
+              className="hidden h-11 items-center gap-3 rounded-full border border-line pl-4 pr-3 text-sm text-muted transition-colors hover:border-line-strong hover:text-ink md:flex"
             >
               <SearchIcon size={18} />
               <span>Search</span>
@@ -350,7 +345,7 @@ export function HeaderClient({ index }: { index: ProductSummary[] }) {
             <Link
               href="/wishlist"
               aria-label={`Wishlist, ${wishlist.length} item${wishlist.length === 1 ? "" : "s"}`}
-              className="relative hidden size-11 place-items-center rounded-full border border-line transition-colors hover:border-line-strong hover:bg-white/5 sm:grid"
+              className="relative hidden size-11 place-items-center rounded-full border border-line transition-colors hover:border-line-strong hover:bg-black/[0.04] sm:grid"
             >
               <HeartIcon size={20} />
               <CountBadge count={wishlist.length} />

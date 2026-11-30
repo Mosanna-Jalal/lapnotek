@@ -37,7 +37,7 @@ export function StoreMap({ className }: { className?: string }) {
         const position: [number, number] = [site.geo.lng, site.geo.lat];
         map = new sdk.Map({
           container: canvas.current,
-          style: sdk.MapStyle.STREETS.DARK,
+          style: sdk.MapStyle.STREETS,
           center: position,
           zoom: 15.4,
           pitch: 48,
@@ -81,7 +81,7 @@ export function StoreMap({ className }: { className?: string }) {
   const showPlaceholder = !MAPTILER_KEY || status === "failed";
 
   return (
-    <div ref={frame} className={cx("relative overflow-hidden bg-ink-3", className)}>
+    <div ref={frame} className={cx("relative overflow-hidden bg-surface", className)}>
       <div
         ref={canvas}
         className={cx(
@@ -93,9 +93,9 @@ export function StoreMap({ className }: { className?: string }) {
       {MAPTILER_KEY && status === "idle" && <div className="skeleton absolute inset-0" />}
 
       {showPlaceholder && (
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-surface-2">
           <svg
-            className="absolute inset-0 size-full text-white/[0.07]"
+            className="absolute inset-0 size-full text-white"
             viewBox="0 0 800 600"
             preserveAspectRatio="xMidYMid slice"
             fill="none"
@@ -109,14 +109,13 @@ export function StoreMap({ className }: { className?: string }) {
             <path strokeWidth="8" d="M100 -20 L120 620M420 -20 L400 620M700 -20 L720 620" />
             <path strokeWidth="8" d="M-20 520 L820 480M-20 60 L820 20" />
           </svg>
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgb(201_248_90/0.14),transparent_55%)]" />
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-            <span className="grid size-14 place-items-center rounded-full bg-lime text-ink shadow-[0_0_0_10px_rgb(201_248_90/0.15)]">
+            <span className="grid size-14 place-items-center rounded-full bg-brand text-white ring-[10px] ring-brand/15">
               <MapPinIcon size={26} loop strokeWidth={1.9} />
             </span>
           </div>
           {process.env.NODE_ENV !== "production" && (
-            <p className="absolute inset-x-4 top-4 rounded-2xl border border-line-strong bg-ink/80 px-4 py-3 text-sm text-fog backdrop-blur">
+            <p className="absolute inset-x-4 top-4 rounded-2xl border border-line bg-white/95 px-4 py-3 text-sm text-muted shadow-sm">
               {MAPTILER_KEY
                 ? "MapTiler could not load. Check that the key is valid and allowed for this origin."
                 : "Add NEXT_PUBLIC_MAPTILER_KEY to .env and restart to see the live MapTiler map here."}

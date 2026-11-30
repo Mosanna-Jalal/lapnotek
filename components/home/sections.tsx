@@ -40,10 +40,10 @@ export function BrandStrip() {
       <Marquee slow>
         {site.brands.map((brand) => (
           <span key={brand} className="flex items-center gap-10 pl-10">
-            <span className="text-3xl font-semibold tracking-tight text-white/25 sm:text-4xl">
+            <span className="text-3xl font-semibold tracking-tight text-ink/20 sm:text-4xl">
               {brand}
             </span>
-            <SparkleIcon size={18} className="text-lime/60" loop />
+            <SparkleIcon size={18} className="text-brand/50" loop />
           </span>
         ))}
       </Marquee>
@@ -90,23 +90,19 @@ export function PromiseGrid() {
       <Reveal>
         <SectionHeading
           eyebrow="The Lapnotek promise"
-          title={
-            <>
-              Every device <span className="accent">earns</span> its place on our shelf.
-            </>
-          }
+          title="Every device earns its place on our shelf."
           lead="We are a service centre first. That is why we only sell machines we would be happy to repair, and rarely have to."
         />
       </Reveal>
-      <Stagger as="ul" className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-[32px] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+      <Stagger as="ul" className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
         {PROMISES.map(({ Icon, title, body }) => (
-          <StaggerItem as="li" key={title} className="bg-ink">
-            <IconHover className="group h-full p-8 transition-colors duration-300 hover:bg-ink-2 sm:p-10">
-              <span className="grid size-14 place-items-center rounded-2xl border border-line-strong bg-ink-3 text-lime transition-colors duration-300 group-hover:border-lime/50 group-hover:bg-lime group-hover:text-ink">
+          <StaggerItem as="li" key={title} className="bg-canvas">
+            <IconHover className="group h-full p-8 transition-colors duration-300 hover:bg-surface sm:p-10">
+              <span className="grid size-14 place-items-center rounded-2xl border border-line-strong bg-surface text-brand transition-colors duration-300 group-hover:border-brand/50 group-hover:bg-brand group-hover:text-white">
                 <Icon size={28} playOnView />
               </span>
               <h3 className="mt-7 text-xl font-medium tracking-tight">{title}</h3>
-              <p className="mt-2.5 leading-relaxed text-fog">{body}</p>
+              <p className="mt-2.5 leading-relaxed text-muted">{body}</p>
             </IconHover>
           </StaggerItem>
         ))}
@@ -136,25 +132,25 @@ function CategoryTile({
     <IconHover className={className}>
       <Link
         href={href}
-        className="group relative flex h-full min-h-[220px] flex-col justify-end overflow-hidden rounded-[28px] border border-line bg-ink-3 p-6 transition-colors hover:border-lime/40"
+        className="group relative flex h-full min-h-[220px] flex-col justify-end overflow-hidden rounded-2xl bg-ink p-6 text-white"
       >
         <Image
           src={image}
           alt=""
           fill
           sizes={sizes}
-          className="object-cover opacity-70 transition-[transform,opacity] duration-700 ease-out-expo group-hover:scale-105 group-hover:opacity-90"
+          className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
         />
-        <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-transparent" />
-        <span className="absolute right-5 top-5 grid size-11 place-items-center rounded-full border border-line-strong bg-ink/60 text-lime backdrop-blur">
+        <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
+        <span className="absolute right-5 top-5 grid size-11 place-items-center rounded-full bg-white/95 text-brand shadow-sm">
           <Icon size={22} />
         </span>
         <span className="relative flex items-end justify-between gap-4">
           <span>
             <span className="block text-2xl font-semibold tracking-tight">{label}</span>
-            <span className="mt-1 block text-sm text-fog">{note}</span>
+            <span className="mt-1 block text-sm text-white/80">{note}</span>
           </span>
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white/10 transition-colors group-hover:bg-lime group-hover:text-ink">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white/20 text-white backdrop-blur transition-colors group-hover:bg-white group-hover:text-brand">
             <ArrowIcon size={18} />
           </span>
         </span>
@@ -176,11 +172,7 @@ export function Categories({ products }: { products: ProductSummary[] }) {
       <Reveal className="flex flex-wrap items-end justify-between gap-6">
         <SectionHeading
           eyebrow="Shop by category"
-          title={
-            <>
-              Find the right machine in <span className="accent">two clicks.</span>
-            </>
-          }
+          title="Find the right machine in two clicks."
         />
         <CtaLink href="/shop" variant="ghost">
           Browse everything
@@ -246,11 +238,7 @@ export function Featured({ products }: { products: ProductSummary[] }) {
       <Reveal>
         <SectionHeading
           eyebrow="Fresh on the shelf"
-          title={
-            <>
-              This week&apos;s <span className="accent">most wanted.</span>
-            </>
-          }
+          title="This week's most wanted."
           lead="Stock changes daily. Every listing below is a real, single unit that has already passed our checks."
         />
       </Reveal>
@@ -265,21 +253,14 @@ export function DealBand({ deal }: { deal: ProductSummary }) {
   const off = discountPercent(deal.price, deal.mrp);
   return (
     <section className="shell pb-24 sm:pb-32">
-      <Reveal className="relative overflow-hidden rounded-[40px] border border-line-strong bg-ink-2">
-        <AmbientVideo
-          src="/media/video/circuit.mp4"
-          poster="/media/video/circuit.jpg"
-          className="absolute inset-0 size-full object-cover opacity-25"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/40" />
-
-        <div className="relative grid grid-cols-1 items-center gap-10 p-7 sm:p-12 lg:grid-cols-2 lg:p-16">
+      <Reveal className="overflow-hidden rounded-3xl bg-surface">
+        <div className="grid grid-cols-1 items-center gap-10 p-7 sm:p-12 lg:grid-cols-2 lg:p-16">
           <div>
-            <Eyebrow>Deal of the week</Eyebrow>
-            <h2 className="mt-5 text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
-              {deal.name} at <span className="accent">{off}% off.</span>
+            <Eyebrow className="text-sale">Deal of the week</Eyebrow>
+            <h2 className="mt-3 text-balance text-3xl font-semibold leading-[1.1] tracking-tight sm:text-[2.75rem]">
+              {deal.name} at {off}% off.
             </h2>
-            <p className="mt-4 max-w-md text-lg text-fog">{deal.tagline}. Ends Sunday midnight or when the last unit goes.</p>
+            <p className="mt-4 max-w-md text-lg text-muted">{deal.tagline}. Ends Sunday midnight or when the last unit goes.</p>
 
             <div className="mt-8">
               <Countdown />
@@ -293,8 +274,8 @@ export function DealBand({ deal }: { deal: ProductSummary }) {
               <CtaLink href={`/product/${deal.slug}`} prefetch size="lg">
                 Grab it for {formatINR(deal.price)}
               </CtaLink>
-              <p className="text-sm text-fog">
-                You keep <span className="font-semibold text-lime">{formatINR(deal.mrp - deal.price)}</span>
+              <p className="text-sm text-muted">
+                You keep <span className="font-semibold text-sale">{formatINR(deal.mrp - deal.price)}</span>
               </p>
             </div>
           </div>
@@ -302,7 +283,7 @@ export function DealBand({ deal }: { deal: ProductSummary }) {
           <Link
             href={`/product/${deal.slug}`}
             prefetch
-            className="group relative block aspect-[4/3] overflow-hidden rounded-[32px] border border-line-strong"
+            className="group relative block aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-canvas"
           >
             <Image
               src={deal.image}
@@ -311,7 +292,7 @@ export function DealBand({ deal }: { deal: ProductSummary }) {
               sizes="(min-width: 1024px) 45vw, 100vw"
               className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
             />
-            <span className="absolute left-5 top-5 rounded-full bg-lime px-4 py-2 text-sm font-semibold text-ink">
+            <span className="absolute left-5 top-5 rounded-full bg-deal px-4 py-2 text-sm font-semibold text-ink">
               Save {formatINR(deal.mrp - deal.price)}
             </span>
           </Link>
@@ -347,36 +328,32 @@ const STEPS: { Icon: IconType; title: string; body: string }[] = [
 export function Process() {
   const lab = ["lab-1", "lab-3", "lab-2", "lab-6", "lab-4", "lab-7", "lab-5"];
   return (
-    <section id="process" className="relative border-y border-line bg-ink-2 py-24 sm:py-32">
+    <section id="process" className="relative border-y border-line bg-surface py-24 sm:py-32">
       <div className="shell grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Reveal>
             <SectionHeading
               eyebrow="Inside the lab"
-              title={
-                <>
-                  Refurbished is a <span className="accent">process,</span> not a label.
-                </>
-              }
+              title="Refurbished is a process, not a label."
               lead="Anyone can wipe a laptop and call it refurbished. Ours go through the same bench our service customers trust with their own machines."
             />
           </Reveal>
           <Reveal delay={0.1} className="relative mt-10">
-            <div className="relative aspect-video overflow-hidden rounded-[28px] border border-line-strong">
+            <div className="relative aspect-video overflow-hidden rounded-2xl border border-line">
               <AmbientVideo
                 src="/media/video/lab.mp4"
                 poster="/media/video/lab.jpg"
                 className="absolute inset-0 size-full object-cover"
               />
-              <span className="glass absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-line-strong px-3.5 py-1.5 text-sm">
+              <span className="glass absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-white/70 px-3.5 py-1.5 text-sm shadow-lg shadow-black/10">
                 <span className="relative flex size-2">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-lime opacity-75" />
-                  <span className="relative inline-flex size-2 rounded-full bg-lime" />
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-75" />
+                  <span className="relative inline-flex size-2 rounded-full bg-brand" />
                 </span>
                 Board-level diagnostics
               </span>
             </div>
-            <div className="absolute -bottom-8 -right-3 hidden aspect-video w-52 overflow-hidden rounded-2xl border border-line-strong shadow-2xl shadow-black/60 sm:block">
+            <div className="absolute -bottom-8 -right-3 hidden aspect-video w-52 overflow-hidden rounded-2xl border-4 border-canvas shadow-xl shadow-black/15 sm:block">
               <AmbientVideo
                 src="/media/video/workshop.mp4"
                 poster="/media/video/workshop.jpg"
@@ -389,16 +366,16 @@ export function Process() {
         <Stagger as="ol" className="space-y-4">
           {STEPS.map(({ Icon, title, body }, i) => (
             <StaggerItem as="li" key={title}>
-              <IconHover className="group flex gap-6 rounded-[28px] border border-line bg-ink p-7 transition-colors hover:border-lime/40 sm:p-8">
+              <IconHover className="group flex gap-6 rounded-2xl border border-line bg-canvas p-7 transition-colors hover:border-brand/40 sm:p-8">
                 <span className="flex flex-col items-center gap-3">
-                  <span className="grid size-14 place-items-center rounded-2xl bg-lime text-ink">
+                  <span className="grid size-14 place-items-center rounded-2xl bg-ink text-white">
                     <Icon size={26} playOnView strokeWidth={1.8} />
                   </span>
-                  <span className="font-mono text-xs text-mist">0{i + 1}</span>
+                  <span className="text-xs font-semibold text-subtle tabular-nums">0{i + 1}</span>
                 </span>
                 <span>
                   <h3 className="text-2xl font-medium tracking-tight">{title}</h3>
-                  <p className="mt-2 leading-relaxed text-fog">{body}</p>
+                  <p className="mt-2 leading-relaxed text-muted">{body}</p>
                 </span>
               </IconHover>
             </StaggerItem>
@@ -411,7 +388,7 @@ export function Process() {
           {lab.map((name) => (
             <span
               key={name}
-              className="relative ml-4 block aspect-[4/3] w-72 shrink-0 overflow-hidden rounded-3xl border border-line sm:w-96"
+              className="relative ml-4 block aspect-[4/3] w-72 shrink-0 overflow-hidden rounded-2xl border border-line sm:w-96"
             >
               <Image
                 src={`/media/site/${name}.jpg`}
@@ -459,47 +436,43 @@ export function Grades() {
         <SectionHeading
           align="center"
           eyebrow="Grades, explained"
-          title={
-            <>
-              The only difference is <span className="accent">skin-deep.</span>
-            </>
-          }
+          title="The only difference is skin-deep."
           lead="Every grade passes the same performance tests and carries the same warranty. The grade only describes how the device looks."
         />
       </Reveal>
       <Stagger className="mt-14 grid grid-cols-1 gap-5 lg:grid-cols-3">
         {GRADES.map((g) => (
           <StaggerItem key={g.grade}>
-            <article className="group h-full rounded-[32px] border border-line bg-ink-2 p-8 transition-colors hover:border-lime/40 sm:p-10">
+            <article className="h-full rounded-2xl bg-surface p-8 sm:p-10">
               <div className="flex items-start justify-between">
-                <span className="text-7xl font-semibold tracking-tighter text-lime">{g.grade}</span>
+                <span className="text-7xl font-semibold tracking-tighter text-brand">{g.grade}</span>
                 <Link
                   href={`/shop?grade=${encodeURIComponent(g.grade)}`}
-                  className="rounded-full border border-line-strong px-4 py-2 text-sm transition-colors hover:border-lime hover:text-lime"
+                  className="rounded-full border border-line-strong bg-canvas px-4 py-2 text-sm transition-colors hover:border-brand hover:text-brand"
                 >
                   Shop grade {g.grade}
                 </Link>
               </div>
               <h3 className="mt-6 text-2xl font-medium tracking-tight">{g.name}</h3>
-              <p className="mt-2 leading-relaxed text-fog">{g.body}</p>
+              <p className="mt-2 leading-relaxed text-muted">{g.body}</p>
               <dl className="mt-8 space-y-4 border-t border-line pt-6 text-sm">
                 <div className="flex items-center justify-between">
-                  <dt className="text-fog">Cosmetic condition</dt>
+                  <dt className="text-muted">Cosmetic condition</dt>
                   <dd className="flex gap-1" aria-label={`${g.look} out of 5`}>
                     {Array.from({ length: 5 }, (_, i) => (
                       <span
                         key={i}
-                        className={i < g.look ? "h-1.5 w-6 rounded-full bg-lime" : "h-1.5 w-6 rounded-full bg-white/10"}
+                        className={i < g.look ? "h-1.5 w-6 rounded-full bg-brand" : "h-1.5 w-6 rounded-full bg-black/10"}
                       />
                     ))}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between">
-                  <dt className="text-fog">Battery health</dt>
+                  <dt className="text-muted">Battery health</dt>
                   <dd className="font-medium">{g.battery}</dd>
                 </div>
                 <div className="flex items-center justify-between">
-                  <dt className="text-fog">Performance and warranty</dt>
+                  <dt className="text-muted">Performance and warranty</dt>
                   <dd className="font-medium">Identical</dd>
                 </div>
               </dl>
@@ -542,14 +515,10 @@ export function Services() {
         <Reveal>
           <SectionHeading
             eyebrow="More than a store"
-            title={
-              <>
-                A service desk that <span className="accent">picks up.</span>
-              </>
-            }
+            title="A service desk that picks up."
             lead="Lapnotek started as a laptop and desktop service provider. That bench is still the heart of the shop."
           />
-          <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-[28px] border border-line">
+          <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-2xl border border-line">
             <Image
               src="/media/site/bulk.jpg"
               alt="A team working on laptops in an office"
@@ -557,8 +526,8 @@ export function Services() {
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent" />
-            <p className="absolute inset-x-6 bottom-6 text-lg font-medium">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+            <p className="absolute inset-x-6 bottom-6 text-lg font-medium text-white">
               Fleets of 5 to 500, configured and delivered together.
             </p>
           </div>
@@ -570,16 +539,16 @@ export function Services() {
               <IconHover>
                 <Link
                   href={href}
-                  className="group flex flex-col gap-6 rounded-[28px] border border-line bg-ink-2 p-7 transition-colors hover:border-lime/40 sm:flex-row sm:items-center sm:p-8"
+                  className="group flex flex-col gap-6 rounded-2xl bg-surface p-7 transition-colors hover:bg-surface-2 sm:flex-row sm:items-center sm:p-8"
                 >
-                  <span className="grid size-16 shrink-0 place-items-center rounded-2xl border border-line-strong bg-ink-3 text-lime transition-colors group-hover:bg-lime group-hover:text-ink">
+                  <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-canvas text-brand shadow-sm transition-colors group-hover:bg-brand group-hover:text-white">
                     <Icon size={30} />
                   </span>
                   <span className="flex-1">
                     <span className="block text-2xl font-medium tracking-tight">{title}</span>
-                    <span className="mt-1.5 block leading-relaxed text-fog">{body}</span>
+                    <span className="mt-1.5 block leading-relaxed text-muted">{body}</span>
                   </span>
-                  <span className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-lime">
+                  <span className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-brand">
                     {cta} <ArrowIcon size={18} />
                   </span>
                 </Link>
@@ -631,8 +600,8 @@ const REVIEWS = [
 
 function ReviewCard({ review }: { review: (typeof REVIEWS)[number] }) {
   return (
-    <figure className="ml-5 w-[340px] shrink-0 rounded-[28px] border border-line bg-ink-2 p-7 sm:w-[400px]">
-      <div className="flex gap-1 text-lime" aria-label="5 out of 5 stars">
+    <figure className="ml-5 w-[340px] shrink-0 rounded-2xl border border-line bg-canvas p-7 sm:w-[400px]">
+      <div className="flex gap-1 text-star" aria-label="5 out of 5 stars">
         {Array.from({ length: 5 }, (_, i) => (
           <StarGlyph key={i} size={15} />
         ))}
@@ -642,7 +611,7 @@ function ReviewCard({ review }: { review: (typeof REVIEWS)[number] }) {
         <Monogram name={review.name} />
         <span>
           <span className="block font-medium">{review.name}</span>
-          <span className="block text-sm text-fog">{review.place}</span>
+          <span className="block text-sm text-muted">{review.place}</span>
         </span>
       </figcaption>
     </figure>
@@ -651,31 +620,27 @@ function ReviewCard({ review }: { review: (typeof REVIEWS)[number] }) {
 
 export function Reviews() {
   return (
-    <section className="border-y border-line bg-ink-2 py-24 sm:py-32">
+    <section className="border-y border-line bg-surface py-24 sm:py-32">
       <div className="shell">
         <Reveal className="flex flex-wrap items-end justify-between gap-8">
           <SectionHeading
             eyebrow="Word of mouth"
-            title={
-              <>
-                Rated <span className="accent">{site.rating.value}</span> by the people who matter.
-              </>
-            }
+            title={`Rated ${site.rating.value} by the people who matter.`}
           />
           <a
             href={`https://www.google.com/search?q=${encodeURIComponent("LAPNOTEK Reviews")}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-4 rounded-3xl border border-line-strong bg-ink px-6 py-4 transition-colors hover:border-lime/40"
+            className="flex items-center gap-4 rounded-2xl border border-line bg-canvas px-6 py-4 transition-colors hover:border-line-strong"
           >
             <span className="text-5xl font-semibold tracking-tighter">{site.rating.value}</span>
             <span>
-              <span className="flex gap-1 text-lime">
+              <span className="flex gap-1 text-star">
                 {Array.from({ length: 5 }, (_, i) => (
                   <StarGlyph key={i} size={16} />
                 ))}
               </span>
-              <span className="mt-1 block text-sm text-fog">
+              <span className="mt-1 block text-sm text-muted">
                 {site.rating.count} reviews on {site.rating.source}
               </span>
             </span>
@@ -704,44 +669,40 @@ export function Store() {
       <Reveal>
         <SectionHeading
           eyebrow="Visit us"
-          title={
-            <>
-              See it, hold it, <span className="accent">test it</span> in person.
-            </>
-          }
+          title="See it, hold it, test it in person."
           lead={`Our store and service bench are in Gewal Bigha, ${site.address.city}. Walk in, try any laptop on the shelf and leave with it the same day.`}
         />
       </Reveal>
 
-      <Reveal delay={0.1} className="mt-12 grid grid-cols-1 overflow-hidden rounded-[36px] border border-line-strong lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      <Reveal delay={0.1} className="mt-12 grid grid-cols-1 overflow-hidden rounded-3xl border border-line lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <StoreMap className="min-h-[360px] lg:min-h-[520px]" />
 
-        <div className="flex flex-col gap-7 bg-ink-2 p-8 sm:p-10">
+        <div className="flex flex-col gap-7 bg-surface p-8 sm:p-10">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-mist">Store and service centre</p>
-            <p className="mt-3 text-2xl font-semibold tracking-tight">{site.name}</p>
+            <p className="text-sm text-muted">Store and service centre</p>
+            <p className="mt-1 text-2xl font-semibold tracking-tight">{site.name}</p>
           </div>
 
           <ul className="space-y-5">
             <IconHover as="li" className="flex gap-4">
-              <MapPinIcon size={22} className="mt-0.5 text-lime" />
-              <span className="leading-relaxed text-fog">{fullAddress}</span>
+              <MapPinIcon size={22} className="mt-0.5 text-brand" />
+              <span className="leading-relaxed text-muted">{fullAddress}</span>
             </IconHover>
             <IconHover as="li" className="flex gap-4">
-              <ClockIcon size={22} className="mt-0.5 text-lime" />
-              <span className="text-fog">
+              <ClockIcon size={22} className="mt-0.5 text-brand" />
+              <span className="text-muted">
                 {site.hours.label}
-                <span className="block text-snow">
+                <span className="block text-ink">
                   {site.hours.open} – {site.hours.close}
                 </span>
               </span>
             </IconHover>
             {site.phones.map((phone) => (
               <IconHover as="li" key={phone.tel}>
-                <a href={`tel:${phone.tel}`} className="flex gap-4 hover:text-lime">
-                  <PhoneIcon size={22} className="mt-0.5 text-lime" />
+                <a href={`tel:${phone.tel}`} className="flex gap-4 hover:text-brand">
+                  <PhoneIcon size={22} className="mt-0.5 text-brand" />
                   <span>
-                    <span className="block text-sm text-fog">{phone.label}</span>
+                    <span className="block text-sm text-muted">{phone.label}</span>
                     <span className="tabular-nums">{phone.display}</span>
                   </span>
                 </a>
@@ -760,7 +721,7 @@ export function Store() {
                 rel="noopener noreferrer"
                 className={buttonClass("ghost", "md", "w-full")}
               >
-                <ChatIcon size={18} className="text-lime" /> WhatsApp us
+                <ChatIcon size={18} className="text-brand" /> WhatsApp us
               </a>
             </IconHover>
           </div>
@@ -804,16 +765,12 @@ export function FaqSection() {
         <Reveal>
           <SectionHeading
             eyebrow="Good questions"
-            title={
-              <>
-                Answers, <span className="accent">straight.</span>
-              </>
-            }
+            title="Answers, straight."
             lead="Still unsure? Call or WhatsApp us and talk to a technician, not a call centre."
           />
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={`tel:${site.phones[0].tel}`} className={buttonClass("dark", "md")}>
-              <PhoneIcon size={18} className="text-lime" /> {site.phones[0].display}
+            <a href={`tel:${site.phones[0].tel}`} className={buttonClass("secondary", "md")}>
+              <PhoneIcon size={18} className="text-brand" /> {site.phones[0].display}
             </a>
           </div>
         </Reveal>
@@ -828,17 +785,13 @@ export function FaqSection() {
 export function Newsletter() {
   return (
     <section className="shell">
-      <Reveal className="relative overflow-hidden rounded-[40px] border border-line-strong bg-ink-2 px-7 py-14 sm:px-14 sm:py-20">
-        <div
-          className="pointer-events-none absolute -left-32 -top-32 size-[420px] rounded-full bg-lime/15 blur-[120px]"
-          aria-hidden="true"
-        />
-        <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
+      <Reveal className="overflow-hidden rounded-3xl bg-brand-soft px-7 py-14 sm:px-14 sm:py-20">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
           <div>
-            <h2 className="text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
-              The best units sell in <span className="accent">hours.</span>
+            <h2 className="text-balance text-3xl font-semibold leading-[1.1] tracking-tight sm:text-[2.75rem]">
+              The best units sell in hours.
             </h2>
-            <p className="mt-4 max-w-md text-lg text-fog">
+            <p className="mt-4 max-w-md text-lg text-muted">
               Get a short message when fresh stock and price drops land. No spam, unsubscribe any time.
             </p>
           </div>

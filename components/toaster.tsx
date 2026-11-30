@@ -22,12 +22,12 @@ export function Toaster() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ type: "spring", stiffness: 420, damping: 30 }}
-            className="pointer-events-auto flex max-w-md items-center gap-3 rounded-full border border-line-strong bg-ink-3/95 py-2 pl-2.5 pr-2 text-sm shadow-xl shadow-black/50 backdrop-blur"
+            className="pointer-events-auto flex max-w-md items-center gap-3 rounded-full bg-ink py-2 pl-2.5 pr-2 text-sm text-white shadow-xl shadow-black/20"
           >
             <span
               className={cx(
                 "grid size-7 shrink-0 place-items-center rounded-full",
-                t.tone === "error" ? "bg-ember text-ink" : t.tone === "info" ? "bg-white/10 text-snow" : "bg-lime text-ink",
+                t.tone === "error" ? "bg-danger text-white" : t.tone === "info" ? "bg-white/15 text-white" : "bg-brand text-white",
               )}
             >
               {t.tone === "error" ? <CloseGlyph size={14} /> : <CheckGlyph size={14} />}
@@ -40,7 +40,7 @@ export function Toaster() {
                   t.action?.run();
                   ui.dismissToast(t.id);
                 }}
-                className="shrink-0 rounded-full bg-white/10 px-3 py-1.5 font-medium text-lime hover:bg-white/15"
+                className="shrink-0 rounded-full bg-white/15 px-3 py-1.5 font-medium text-white hover:bg-white/25"
               >
                 {t.action.label}
               </button>
@@ -49,7 +49,7 @@ export function Toaster() {
               type="button"
               onClick={() => ui.dismissToast(t.id)}
               aria-label="Dismiss"
-              className="grid size-7 shrink-0 place-items-center rounded-full text-mist hover:text-snow"
+              className="grid size-7 shrink-0 place-items-center rounded-full text-white/60 hover:text-white"
             >
               <CloseGlyph size={14} />
             </button>

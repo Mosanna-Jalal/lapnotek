@@ -76,21 +76,21 @@ async function ProductContent({ params }: Pick<Props, "params">) {
 
   return (
     <>
-      <nav aria-label="Breadcrumb" className="text-sm text-fog">
+      <nav aria-label="Breadcrumb" className="text-sm text-muted">
         <ol className="flex flex-wrap items-center gap-2">
           <li>
-            <Link href="/" className="hover:text-snow">
+            <Link href="/" className="hover:text-ink">
               Home
             </Link>
           </li>
           <li aria-hidden="true">/</li>
           <li>
-            <Link href={`/shop?category=${product.category}`} className="hover:text-snow">
+            <Link href={`/shop?category=${product.category}`} className="hover:text-ink">
               {CATEGORY_LABEL[product.category]}
             </Link>
           </li>
           <li aria-hidden="true">/</li>
-          <li className="truncate text-snow" aria-current="page">
+          <li className="truncate text-ink" aria-current="page">
             {product.name}
           </li>
         </ol>
@@ -103,9 +103,9 @@ async function ProductContent({ params }: Pick<Props, "params">) {
       <section className="mt-20 grid grid-cols-1 gap-12 border-t border-line pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-20">
         <Reveal>
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Why you will <span className="accent">like it</span>
+            Why you will like it
           </h2>
-          <p className="mt-5 text-lg leading-relaxed text-fog">{product.description}</p>
+          <p className="mt-5 text-lg leading-relaxed text-muted">{product.description}</p>
           {product.highlights.length > 0 && (
             <ul className="mt-7 flex flex-wrap gap-2">
               {product.highlights.map((highlight) => (
@@ -119,13 +119,13 @@ async function ProductContent({ params }: Pick<Props, "params">) {
             </ul>
           )}
 
-          <h3 className="mt-12 font-mono text-[11px] uppercase tracking-[0.2em] text-mist">
+          <h3 className="mt-12 font-semibold text-xs uppercase tracking-wider text-subtle">
             In the box
           </h3>
           <ul className="mt-4 space-y-2.5">
             {product.inBox.map((item) => (
-              <li key={item} className="flex items-center gap-3 text-fog">
-                <span className="grid size-5 place-items-center rounded-full bg-lime text-ink">
+              <li key={item} className="flex items-center gap-3 text-muted">
+                <span className="grid size-5 place-items-center rounded-full bg-brand text-white">
                   <CheckGlyph size={12} strokeWidth={3} />
                 </span>
                 {item}
@@ -139,12 +139,12 @@ async function ProductContent({ params }: Pick<Props, "params">) {
           <dl className="mt-6 divide-y divide-line border-y border-line">
             {product.specs.map(([label, value]) => (
               <div key={label} className="grid grid-cols-[130px_minmax(0,1fr)] gap-4 py-4 sm:grid-cols-[180px_minmax(0,1fr)]">
-                <dt className="text-fog">{label}</dt>
+                <dt className="text-muted">{label}</dt>
                 <dd>{value}</dd>
               </div>
             ))}
             <div className="grid grid-cols-[130px_minmax(0,1fr)] gap-4 py-4 sm:grid-cols-[180px_minmax(0,1fr)]">
-              <dt className="text-fog">Warranty</dt>
+              <dt className="text-muted">Warranty</dt>
               <dd>{product.warrantyMonths} months, extendable with Care+</dd>
             </div>
           </dl>
@@ -158,7 +158,7 @@ async function ProductContent({ params }: Pick<Props, "params">) {
               eyebrow="Keep looking"
               title={
                 <>
-                  You might also <span className="accent">like</span>
+                  You might also like
                 </>
               }
             />
@@ -181,7 +181,7 @@ function ProductSkeleton() {
     <div aria-busy="true" aria-label="Loading product">
       <div className="skeleton h-4 w-64 rounded-full" />
       <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14">
-        <div className="skeleton aspect-[4/3] rounded-[32px]" />
+        <div className="skeleton aspect-[4/3] rounded-3xl" />
         <div className="space-y-5">
           <div className="skeleton h-3 w-32 rounded-full" />
           <div className="skeleton h-12 w-4/5 rounded-2xl" />

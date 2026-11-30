@@ -146,7 +146,7 @@ export function Counter({
 }
 
 type CtaProps = Omit<ComponentProps<typeof Link>, "className"> & {
-  variant?: "primary" | "ghost" | "dark";
+  variant?: "primary" | "ghost" | "secondary";
   size?: "sm" | "md" | "lg";
   arrow?: boolean;
   className?: string;

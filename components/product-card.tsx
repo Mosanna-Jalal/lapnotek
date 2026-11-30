@@ -68,8 +68,8 @@ export function WishlistButton({
         });
       }}
       className={cx(
-        "grid size-10 place-items-center rounded-full border border-line-strong bg-ink/60 backdrop-blur transition-colors hover:bg-ink",
-        wished ? "text-ember" : "text-snow",
+        "grid size-10 place-items-center rounded-full border border-line bg-white/95 shadow-sm backdrop-blur transition-colors hover:bg-white",
+        wished ? "text-danger" : "text-ink",
         className,
       )}
     >
@@ -97,10 +97,10 @@ export function AddButton({ product, className }: { product: ProductSummary; cla
       className={cx(
         "relative grid h-11 min-w-11 place-items-center overflow-hidden rounded-full px-3 text-sm font-medium transition-colors",
         soldOut
-          ? "border border-line text-mist"
+          ? "border border-line text-subtle"
           : done
-            ? "bg-white text-ink"
-            : "bg-lime text-ink hover:bg-white",
+            ? "bg-ink text-white"
+            : "bg-brand text-white hover:bg-brand-strong",
         className,
       )}
     >
@@ -150,14 +150,14 @@ export function ProductCard({
   return (
     <article
       className={cx(
-        "group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-ink-2 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-line-strong",
+        "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-canvas transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_16px_36px_-16px_rgb(16_20_26/0.2)]",
         className,
       )}
     >
       <Link
         href={href}
         prefetch
-        className="relative block aspect-[4/3] overflow-hidden bg-ink-3"
+        className="relative block aspect-[4/3] overflow-hidden bg-surface"
         aria-label={product.name}
         tabIndex={-1}
       >
@@ -178,13 +178,12 @@ export function ProductCard({
             className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
           />
         )}
-        <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink-2/80 to-transparent" />
       </Link>
 
       <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-1.5">
         {product.grade && <GradeBadge grade={product.grade} />}
         {product.badge && (
-          <span className="rounded-full bg-lime px-2.5 py-1 text-[11px] font-semibold tracking-wide text-ink">
+          <span className="rounded-full bg-ink px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white">
             {product.badge}
           </span>
         )}
@@ -193,20 +192,20 @@ export function ProductCard({
 
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center justify-between gap-3">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-mist">
+          <p className="font-semibold text-xs uppercase tracking-wider text-subtle">
             {product.brand}
           </p>
           <Rating value={product.rating} count={product.reviews} className="text-xs" />
         </div>
         <h3 className="mt-2 text-[17px] font-medium leading-snug tracking-tight">
-          <Link href={href} prefetch className="hover:text-lime">
+          <Link href={href} prefetch className="hover:text-brand">
             {product.name}
           </Link>
         </h3>
-        <p className="mt-1 line-clamp-1 text-sm text-fog">
+        <p className="mt-1 line-clamp-1 text-sm text-muted">
           {product.variantLabel === "Standard" ? product.tagline : product.variantLabel}
           {product.variantCount > 1 && (
-            <span className="text-mist"> · +{product.variantCount - 1} more</span>
+            <span className="text-subtle"> · +{product.variantCount - 1} more</span>
           )}
         </p>
 
@@ -217,8 +216,8 @@ export function ProductCard({
             </p>
             {off > 0 && (
               <p className="mt-0.5 text-sm tabular-nums">
-                <span className="text-mist line-through">{formatINR(product.mrp)}</span>{" "}
-                <span className="font-medium text-lime">{off}% off</span>
+                <span className="text-subtle line-through">{formatINR(product.mrp)}</span>{" "}
+                <span className="font-medium text-sale">{off}% off</span>
               </p>
             )}
           </div>
@@ -231,7 +230,7 @@ export function ProductCard({
 
 export function ProductCardSkeleton() {
   return (
-    <div className="overflow-hidden rounded-[28px] border border-line bg-ink-2">
+    <div className="overflow-hidden rounded-2xl border border-line bg-canvas">
       <div className="skeleton aspect-[4/3]" />
       <div className="space-y-3 p-5">
         <div className="skeleton h-3 w-16 rounded-full" />

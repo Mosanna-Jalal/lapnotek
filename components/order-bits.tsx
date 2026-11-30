@@ -30,7 +30,7 @@ export function CopyButton({ value }: { value: string }) {
           toast("Could not copy. Select the ID and copy it manually.", { tone: "error" });
         }
       }}
-      className="rounded-full bg-white/10 px-4 py-2 text-sm font-medium transition-colors hover:bg-white/15"
+      className="rounded-full bg-black/[0.06] px-4 py-2 text-sm font-medium transition-colors hover:bg-black/10"
     >
       {copied ? "Copied" : "Copy"}
     </button>
@@ -55,7 +55,7 @@ export function TrackForm() {
         router.push(`/order/${cleaned}`);
       }}
     >
-      <label htmlFor="track-id" className="text-sm text-fog">
+      <label htmlFor="track-id" className="text-sm text-muted">
         Order ID
       </label>
       <div className="mt-2 flex flex-col gap-3 sm:flex-row">
@@ -71,14 +71,14 @@ export function TrackForm() {
           spellCheck={false}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? "track-error" : undefined}
-          className="h-14 flex-1 rounded-full border border-line-strong bg-ink-3 px-6 font-mono text-lg tracking-widest outline-none placeholder:text-mist focus:border-lime"
+          className="h-14 flex-1 rounded-full border border-line-strong bg-canvas px-6 font-mono text-lg tracking-widest outline-none placeholder:text-subtle focus:border-brand"
         />
         <button type="submit" className={buttonClass("primary", "lg")}>
           <SearchIcon size={18} strokeWidth={1.9} /> Track order
         </button>
       </div>
       {error && (
-        <p id="track-error" className="mt-3 text-sm text-ember" role="alert">
+        <p id="track-error" className="mt-3 text-sm text-danger" role="alert">
           {error}
         </p>
       )}
@@ -105,12 +105,12 @@ export function WishlistView({ products }: { products: ProductSummary[] }) {
 
   if (saved.length === 0) {
     return (
-      <div className="rounded-[36px] border border-line bg-ink-2 px-6 py-20 text-center">
-        <span className="mx-auto grid size-20 place-items-center rounded-full border border-line-strong bg-ink-3 text-ember">
+      <div className="rounded-3xl border border-line bg-surface px-6 py-20 text-center">
+        <span className="mx-auto grid size-20 place-items-center rounded-full border border-line-strong bg-surface text-danger">
           <HeartIcon size={36} loop />
         </span>
         <p className="mt-6 text-2xl font-medium tracking-tight">No favourites yet</p>
-        <p className="mx-auto mt-2 max-w-sm text-fog">
+        <p className="mx-auto mt-2 max-w-sm text-muted">
           Tap the heart on any product to keep it here while you decide.
         </p>
         <div className="mt-8 flex justify-center">
@@ -123,7 +123,7 @@ export function WishlistView({ products }: { products: ProductSummary[] }) {
   return (
     <>
       <div className="mb-6 flex items-center justify-between">
-        <p className="text-fog">
+        <p className="text-muted">
           {saved.length} saved item{saved.length === 1 ? "" : "s"}
         </p>
         <button
@@ -132,7 +132,7 @@ export function WishlistView({ products }: { products: ProductSummary[] }) {
             saved.forEach((p) => cart.toggleWishlist(p.slug));
             toast("Wishlist cleared", { tone: "info" });
           }}
-          className="text-sm text-fog underline-offset-4 hover:text-snow hover:underline"
+          className="text-sm text-muted underline-offset-4 hover:text-ink hover:underline"
         >
           Clear wishlist
         </button>
@@ -166,7 +166,7 @@ const ENQUIRY_TYPES = [
 type EnquiryType = (typeof ENQUIRY_TYPES)[number]["id"];
 
 const fieldClass =
-  "w-full rounded-2xl border border-line-strong bg-ink-3 px-4 outline-none transition-colors placeholder:text-mist focus:border-lime aria-[invalid=true]:border-ember";
+  "w-full rounded-2xl border border-line-strong bg-canvas px-4 outline-none transition-colors placeholder:text-subtle focus:border-brand aria-[invalid=true]:border-danger";
 
 export function EnquiryForm() {
   const params = useSearchParams();
@@ -182,14 +182,14 @@ export function EnquiryForm() {
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-[32px] border border-lime/40 bg-lime/[0.06] p-8 text-center"
+        className="rounded-3xl border border-brand/40 bg-brand/[0.05] p-8 text-center"
         role="status"
       >
-        <span className="mx-auto grid size-14 place-items-center rounded-full bg-lime text-ink">
+        <span className="mx-auto grid size-14 place-items-center rounded-full bg-brand text-white">
           <CheckGlyph size={26} strokeWidth={2.5} />
         </span>
         <p className="mt-5 text-2xl font-semibold tracking-tight">Request received</p>
-        <p className="mx-auto mt-2 max-w-md text-fog">{state.message}</p>
+        <p className="mx-auto mt-2 max-w-md text-muted">{state.message}</p>
         <div className="mt-7 flex justify-center">
           <Link href="/shop" className={buttonClass("ghost", "md")}>
             Back to the shop
@@ -200,7 +200,7 @@ export function EnquiryForm() {
   }
 
   return (
-    <form action={action} noValidate className="rounded-[32px] border border-line bg-ink-2 p-6 sm:p-8">
+    <form action={action} noValidate className="rounded-3xl border border-line bg-surface p-6 sm:p-8">
       <input type="hidden" name="type" value={type} />
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3" role="radiogroup" aria-label="What do you need?">
         {ENQUIRY_TYPES.map(({ id, label, Icon }) => {
@@ -214,7 +214,7 @@ export function EnquiryForm() {
               onClick={() => setPicked(id)}
               className={cx(
                 "flex items-center gap-2.5 rounded-2xl border px-4 py-3 text-left text-[15px] font-medium transition-colors",
-                selected ? "border-lime bg-lime text-ink" : "border-line-strong text-fog hover:text-snow",
+                selected ? "border-brand bg-brand text-white" : "border-line-strong text-muted hover:text-ink",
               )}
             >
               <Icon size={20} active={selected} strokeWidth={1.8} /> {label}
@@ -225,7 +225,7 @@ export function EnquiryForm() {
 
       <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="enq-name" className="mb-1.5 block text-sm text-fog">
+          <label htmlFor="enq-name" className="mb-1.5 block text-sm text-muted">
             Your name
           </label>
           <input
@@ -236,10 +236,10 @@ export function EnquiryForm() {
             aria-invalid={Boolean(errors.name)}
             className={cx(fieldClass, "h-12")}
           />
-          {errors.name && <p className="mt-1.5 text-sm text-ember">{errors.name}</p>}
+          {errors.name && <p className="mt-1.5 text-sm text-danger">{errors.name}</p>}
         </div>
         <div>
-          <label htmlFor="enq-phone" className="mb-1.5 block text-sm text-fog">
+          <label htmlFor="enq-phone" className="mb-1.5 block text-sm text-muted">
             Mobile number
           </label>
           <input
@@ -252,11 +252,11 @@ export function EnquiryForm() {
             aria-invalid={Boolean(errors.phone)}
             className={cx(fieldClass, "h-12")}
           />
-          {errors.phone && <p className="mt-1.5 text-sm text-ember">{errors.phone}</p>}
+          {errors.phone && <p className="mt-1.5 text-sm text-danger">{errors.phone}</p>}
         </div>
         <div>
-          <label htmlFor="enq-email" className="mb-1.5 flex justify-between text-sm text-fog">
-            Email <span className="text-xs text-mist">Optional</span>
+          <label htmlFor="enq-email" className="mb-1.5 flex justify-between text-sm text-muted">
+            Email <span className="text-xs text-subtle">Optional</span>
           </label>
           <input
             id="enq-email"
@@ -266,11 +266,11 @@ export function EnquiryForm() {
             aria-invalid={Boolean(errors.email)}
             className={cx(fieldClass, "h-12")}
           />
-          {errors.email && <p className="mt-1.5 text-sm text-ember">{errors.email}</p>}
+          {errors.email && <p className="mt-1.5 text-sm text-danger">{errors.email}</p>}
         </div>
         <div>
-          <label htmlFor="enq-device" className="mb-1.5 flex justify-between text-sm text-fog">
-            {type === "bulk" ? "Organisation" : "Device"} <span className="text-xs text-mist">Optional</span>
+          <label htmlFor="enq-device" className="mb-1.5 flex justify-between text-sm text-muted">
+            {type === "bulk" ? "Organisation" : "Device"} <span className="text-xs text-subtle">Optional</span>
           </label>
           <input
             id="enq-device"
@@ -280,7 +280,7 @@ export function EnquiryForm() {
           />
         </div>
         <div className="sm:col-span-2">
-          <label htmlFor="enq-message" className="mb-1.5 block text-sm text-fog">
+          <label htmlFor="enq-message" className="mb-1.5 block text-sm text-muted">
             Tell us more
           </label>
           <textarea
@@ -293,12 +293,12 @@ export function EnquiryForm() {
             aria-invalid={Boolean(errors.message)}
             className={cx(fieldClass, "resize-none py-3")}
           />
-          {errors.message && <p className="mt-1.5 text-sm text-ember">{errors.message}</p>}
+          {errors.message && <p className="mt-1.5 text-sm text-danger">{errors.message}</p>}
         </div>
       </div>
 
       {state.status === "error" && !state.fields && (
-        <p className="mt-4 text-sm text-ember" role="alert">
+        <p className="mt-4 text-sm text-danger" role="alert">
           {state.message}
         </p>
       )}
@@ -313,7 +313,7 @@ export function EnquiryForm() {
 /** Small image tile used on the support page. */
 export function ServicePhoto({ src, alt }: { src: string; alt: string }) {
   return (
-    <span className="relative block aspect-[4/3] overflow-hidden rounded-3xl border border-line">
+    <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl border border-line">
       <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 20vw, 50vw" className="object-cover" />
     </span>
   );

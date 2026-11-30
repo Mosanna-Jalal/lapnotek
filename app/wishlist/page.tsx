@@ -14,7 +14,7 @@ export default async function WishlistPage() {
     <div className="shell pb-8 pt-10 sm:pt-14">
       <Eyebrow>Saved for later</Eyebrow>
       <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl">
-        Your <span className="accent">wishlist</span>
+        Your wishlist
       </h1>
       <div className="mt-10">
         <WishlistView products={products} />

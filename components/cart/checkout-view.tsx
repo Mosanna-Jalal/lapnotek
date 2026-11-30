@@ -59,7 +59,7 @@ const STATES = [
 ];
 
 const inputClass =
-  "h-12 w-full rounded-2xl border border-line-strong bg-ink-3 px-4 outline-none transition-colors placeholder:text-mist focus:border-lime aria-[invalid=true]:border-ember";
+  "h-12 w-full rounded-2xl border border-line-strong bg-canvas px-4 outline-none transition-colors placeholder:text-subtle focus:border-brand aria-[invalid=true]:border-danger";
 
 function Field({
   label,
@@ -77,9 +77,9 @@ function Field({
 } & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <div className={className}>
-      <label htmlFor={`co-${name}`} className="mb-1.5 flex items-baseline justify-between text-sm text-fog">
+      <label htmlFor={`co-${name}`} className="mb-1.5 flex items-baseline justify-between text-sm text-muted">
         {label}
-        {optional && <span className="text-xs text-mist">Optional</span>}
+        {optional && <span className="text-xs text-subtle">Optional</span>}
       </label>
       <input
         id={`co-${name}`}
@@ -90,7 +90,7 @@ function Field({
         {...input}
       />
       {error && (
-        <p id={`co-${name}-error`} className="mt-1.5 text-sm text-ember" role="alert">
+        <p id={`co-${name}-error`} className="mt-1.5 text-sm text-danger" role="alert">
           {error}
         </p>
       )}
@@ -100,9 +100,9 @@ function Field({
 
 function Step({ number, title, children }: { number: number; title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-[32px] border border-line bg-ink-2 p-6 sm:p-8">
+    <section className="rounded-3xl border border-line bg-surface p-6 sm:p-8">
       <h2 className="flex items-center gap-3 text-xl font-semibold tracking-tight">
-        <span className="grid size-8 place-items-center rounded-full bg-lime font-mono text-sm text-ink">
+        <span className="grid size-8 place-items-center rounded-full bg-brand text-sm font-semibold text-white">
           {number}
         </span>
         {title}
@@ -133,21 +133,21 @@ function Choice({
     <label
       className={cx(
         "flex cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3.5 transition-colors",
-        checked ? "border-lime bg-lime/[0.06]" : "border-line-strong hover:border-snow/30",
+        checked ? "border-brand bg-brand/[0.05]" : "border-line-strong hover:border-ink/30",
       )}
     >
       <input type="radio" name={name} value={value} checked={checked} onChange={onChange} className="peer sr-only" />
       <span
         className={cx(
-          "grid size-5 shrink-0 place-items-center rounded-full border peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-lime",
-          checked ? "border-lime bg-lime text-ink" : "border-line-strong",
+          "grid size-5 shrink-0 place-items-center rounded-full border peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-brand",
+          checked ? "border-brand bg-brand text-white" : "border-line-strong",
         )}
       >
         {checked && <CheckGlyph size={12} strokeWidth={3} />}
       </span>
       <span className="min-w-0 flex-1">
         <span className="block font-medium">{title}</span>
-        <span className="block text-sm text-fog">{detail}</span>
+        <span className="block text-sm text-muted">{detail}</span>
       </span>
       {aside}
     </label>
@@ -224,10 +224,10 @@ export function CheckoutView() {
       <div className="shell grid grid-cols-1 gap-10 pb-8 pt-14 lg:grid-cols-[minmax(0,1fr)_420px]" aria-busy="true">
         <h1 className="sr-only">Checkout</h1>
         <div className="space-y-5">
-          <div className="skeleton h-64 rounded-[32px]" />
-          <div className="skeleton h-80 rounded-[32px]" />
+          <div className="skeleton h-64 rounded-3xl" />
+          <div className="skeleton h-80 rounded-3xl" />
         </div>
-        <div className="skeleton h-[480px] rounded-[32px]" />
+        <div className="skeleton h-[480px] rounded-3xl" />
       </div>
     );
   }
@@ -235,8 +235,8 @@ export function CheckoutView() {
   if (state.lines.length === 0) {
     return (
       <div className="shell pb-8 pt-14">
-        <div className="rounded-[36px] border border-line bg-ink-2 px-6 py-20 text-center">
-          <span className="mx-auto grid size-20 place-items-center rounded-full border border-line-strong bg-ink-3 text-lime">
+        <div className="rounded-3xl border border-line bg-surface px-6 py-20 text-center">
+          <span className="mx-auto grid size-20 place-items-center rounded-full border border-line-strong bg-surface text-brand">
             <CartIcon size={36} loop />
           </span>
           <h1 className="mt-6 text-2xl font-medium tracking-tight">
@@ -244,7 +244,7 @@ export function CheckoutView() {
           </h1>
           {!placed && (
             <>
-              <p className="mx-auto mt-2 max-w-sm text-fog">Add something to your cart before checking out.</p>
+              <p className="mx-auto mt-2 max-w-sm text-muted">Add something to your cart before checking out.</p>
               <div className="mt-8 flex justify-center">
                 <CtaLink href="/shop">Browse the shop</CtaLink>
               </div>
@@ -259,9 +259,9 @@ export function CheckoutView() {
     <div className="shell pb-8 pt-10 sm:pt-14">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h1 className="text-4xl font-semibold tracking-tight sm:text-6xl">
-          Check<span className="accent">out</span>
+          Checkout
         </h1>
-        <p className="rounded-full border border-ember/40 bg-ember/10 px-4 py-2 text-sm text-ember">
+        <p className="rounded-full border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-medium text-amber-900">
           Demo checkout: no payment is taken
         </p>
       </div>
@@ -327,7 +327,7 @@ export function CheckoutView() {
                     title={option.label}
                     detail={option.detail}
                     aside={
-                      <span className={cx("text-sm tabular-nums", free && "font-medium text-lime")}>
+                      <span className={cx("text-sm tabular-nums", free && "font-medium text-brand")}>
                         {free ? "Free" : formatINR(option.fee)}
                       </span>
                     }
@@ -343,13 +343,13 @@ export function CheckoutView() {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
-                  className="mt-5 flex gap-4 rounded-2xl border border-line bg-ink-3 p-5"
+                  className="mt-5 flex gap-4 rounded-2xl border border-line bg-surface p-5"
                 >
-                  <MapPinIcon size={24} className="mt-0.5 text-lime" loop />
+                  <MapPinIcon size={24} className="mt-0.5 text-brand" loop />
                   <div>
                     <p className="font-medium">Collect from {site.name}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-fog">{fullAddress}</p>
-                    <p className="mt-1 text-sm text-fog">
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{fullAddress}</p>
+                    <p className="mt-1 text-sm text-muted">
                       {site.hours.label}, {site.hours.open} – {site.hours.close}. We will message you when it is ready.
                     </p>
                   </div>
@@ -379,7 +379,7 @@ export function CheckoutView() {
                   />
                   <Field label="City" name="city" autoComplete="address-level2" required error={fields.city} />
                   <div>
-                    <label htmlFor="co-state" className="mb-1.5 block text-sm text-fog">
+                    <label htmlFor="co-state" className="mb-1.5 block text-sm text-muted">
                       State
                     </label>
                     <select
@@ -430,7 +430,7 @@ export function CheckoutView() {
                 type="checkbox"
                 checked={wantsGst}
                 onChange={(e) => setWantsGst(e.target.checked)}
-                className="size-5 accent-lime"
+                className="size-5 accent-brand"
               />
               I need a GST invoice for my business
             </label>
@@ -458,10 +458,10 @@ export function CheckoutView() {
         </div>
 
         <aside className="lg:sticky lg:top-28 lg:self-start" aria-label="Order summary">
-          <div className="rounded-[32px] border border-line-strong bg-ink-2 p-6 sm:p-7">
+          <div className="rounded-3xl border border-line bg-surface p-6 sm:p-7">
             <div className="flex items-center justify-between">
               <h2 className="text-xl font-semibold">Your order</h2>
-              <Link href="/cart" className="text-sm text-lime underline-offset-4 hover:underline">
+              <Link href="/cart" className="text-sm text-brand underline-offset-4 hover:underline">
                 Edit cart
               </Link>
             </div>
@@ -469,17 +469,17 @@ export function CheckoutView() {
             <ul className="mt-5 max-h-72 space-y-4 overflow-y-auto pr-1">
               {state.lines.map((line) => (
                 <li key={line.key} className="flex gap-3">
-                  <span className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-ink-3">
+                  <span className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-surface">
                     <Image src={line.image} alt="" fill sizes="64px" className="object-cover" />
-                    <span className="absolute right-1 top-1 grid h-5 min-w-5 place-items-center rounded-full bg-ink/80 px-1 text-[11px] font-medium tabular-nums">
+                    <span className="absolute right-1 top-1 grid h-5 min-w-5 place-items-center rounded-full bg-white/90 px-1 text-[11px] font-medium tabular-nums">
                       {line.qty}
                     </span>
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[15px] font-medium">{line.name}</span>
-                    <span className="block truncate text-sm text-fog">{line.variantLabel}</span>
+                    <span className="block truncate text-sm text-muted">{line.variantLabel}</span>
                     {supportsWarranty(line) && line.warranty !== "standard" && (
-                      <span className="flex items-center gap-1 text-xs text-lime">
+                      <span className="flex items-center gap-1 text-xs text-brand">
                         <ShieldCheckIcon size={12} /> {warrantyPlan(line.warranty).label}
                       </span>
                     )}
@@ -496,7 +496,7 @@ export function CheckoutView() {
             </div>
 
             {error && (
-              <p className="mt-5 rounded-2xl border border-ember/40 bg-ember/10 px-4 py-3 text-sm text-ember" role="alert">
+              <p className="mt-5 rounded-2xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm text-danger" role="alert">
                 {error}
               </p>
             )}
@@ -504,7 +504,7 @@ export function CheckoutView() {
             <button type="submit" disabled={pending || placed} className={buttonClass("primary", "lg", "mt-6 w-full")}>
               {pending || placed ? (
                 <>
-                  <span className="size-4 animate-spin rounded-full border-2 border-ink/30 border-t-ink" />
+                  <span className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
                   Placing your order…
                 </>
               ) : (
@@ -513,7 +513,7 @@ export function CheckoutView() {
                 </>
               )}
             </button>
-            <p className="mt-4 text-center text-xs leading-relaxed text-mist">
+            <p className="mt-4 text-center text-xs leading-relaxed text-subtle">
               By placing this order you agree to our warranty and replacement terms.
             </p>
           </div>

@@ -18,9 +18,9 @@ export default function SupportPage() {
       <header className="max-w-3xl">
         <Eyebrow>Service desk</Eyebrow>
         <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.02] tracking-tight sm:text-6xl">
-          Tell us what you need. <span className="accent">We will sort it.</span>
+          Tell us what you need. We will sort it.
         </h1>
-        <p className="mt-4 text-lg text-fog">
+        <p className="mt-4 text-lg text-muted">
           Repairs, upgrades, bulk orders or a simple question. A technician reads every request and
           calls you back during store hours.
         </p>
@@ -28,7 +28,7 @@ export default function SupportPage() {
 
       <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-14">
         <div>
-          <Suspense fallback={<div className="skeleton h-[560px] rounded-[32px]" />}>
+          <Suspense fallback={<div className="skeleton h-[560px] rounded-3xl" />}>
             <EnquiryForm />
           </Suspense>
           <div className="mt-6 grid grid-cols-3 gap-3">
@@ -39,29 +39,29 @@ export default function SupportPage() {
         </div>
 
         <aside className="space-y-5">
-          <div className="overflow-hidden rounded-[32px] border border-line-strong">
+          <div className="overflow-hidden rounded-3xl border border-line-strong">
             <StoreMap className="h-64" />
-            <div className="space-y-5 bg-ink-2 p-6 sm:p-7">
+            <div className="space-y-5 bg-surface p-6 sm:p-7">
               <p className="text-xl font-semibold tracking-tight">
                 {site.name} store and service centre
               </p>
               <ul className="space-y-4 text-[15px]">
                 <IconHover as="li" className="flex gap-3">
-                  <MapPinIcon size={20} className="mt-0.5 text-lime" />
-                  <span className="leading-relaxed text-fog">{fullAddress}</span>
+                  <MapPinIcon size={20} className="mt-0.5 text-brand" />
+                  <span className="leading-relaxed text-muted">{fullAddress}</span>
                 </IconHover>
                 <IconHover as="li" className="flex gap-3">
-                  <ClockIcon size={20} className="mt-0.5 text-lime" />
-                  <span className="text-fog">
+                  <ClockIcon size={20} className="mt-0.5 text-brand" />
+                  <span className="text-muted">
                     {site.hours.label}, {site.hours.open} – {site.hours.close}
                   </span>
                 </IconHover>
                 {site.phones.map((phone) => (
                   <IconHover as="li" key={phone.tel}>
-                    <a href={`tel:${phone.tel}`} className="flex gap-3 hover:text-lime">
-                      <PhoneIcon size={20} className="mt-0.5 text-lime" />
+                    <a href={`tel:${phone.tel}`} className="flex gap-3 hover:text-brand">
+                      <PhoneIcon size={20} className="mt-0.5 text-brand" />
                       <span>
-                        <span className="text-fog">{phone.label}</span>{" "}
+                        <span className="text-muted">{phone.label}</span>{" "}
                         <span className="tabular-nums">{phone.display}</span>
                       </span>
                     </a>
@@ -84,18 +84,18 @@ export default function SupportPage() {
                     rel="noopener noreferrer"
                     className={buttonClass("ghost", "md", "w-full")}
                   >
-                    <ChatIcon size={18} className="text-lime" /> WhatsApp
+                    <ChatIcon size={18} className="text-brand" /> WhatsApp
                   </a>
                 </IconHover>
               </div>
             </div>
           </div>
-          <p className="px-2 text-sm text-mist">
+          <p className="px-2 text-sm text-subtle">
             Email{" "}
             {site.emails.map((email, i) => (
               <span key={email}>
                 {i > 0 && " or "}
-                <a href={`mailto:${email}`} className="text-fog hover:text-snow">
+                <a href={`mailto:${email}`} className="text-muted hover:text-ink">
                   {email}
                 </a>
               </span>

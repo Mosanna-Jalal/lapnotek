@@ -26,21 +26,21 @@ export function ExpressProgress({ itemsTotal }: { itemsTotal: number }) {
   const remaining = Math.max(0, FREE_EXPRESS_THRESHOLD - itemsTotal);
   const progress = Math.min(1, itemsTotal / FREE_EXPRESS_THRESHOLD);
   return (
-    <div className="rounded-2xl border border-line bg-ink-3 p-4">
+    <div className="rounded-2xl border border-line bg-surface p-4">
       <p className="flex items-center gap-2 text-sm">
-        <TruckIcon size={20} className="text-lime" loop={remaining > 0} active={remaining === 0} />
+        <TruckIcon size={20} className="text-brand" loop={remaining > 0} active={remaining === 0} />
         {remaining > 0 ? (
           <span>
-            Add <span className="font-semibold text-snow">{formatINR(remaining)}</span> more for free
+            Add <span className="font-semibold text-ink">{formatINR(remaining)}</span> more for free
             express delivery
           </span>
         ) : (
-          <span className="font-medium text-lime">You have unlocked free express delivery</span>
+          <span className="font-medium text-brand">You have unlocked free express delivery</span>
         )}
       </p>
-      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/10">
+      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-black/[0.06]">
         <motion.div
-          className="h-full rounded-full bg-lime"
+          className="h-full rounded-full bg-brand"
           initial={false}
           animate={{ width: `${progress * 100}%` }}
           transition={{ type: "spring", stiffness: 120, damping: 20 }}
@@ -63,7 +63,7 @@ function DrawerLine({ line, index }: { line: CartLine; index: number }) {
       <Link
         href={`/product/${line.slug}`}
         onClick={ui.closeCart}
-        className="relative size-20 shrink-0 overflow-hidden rounded-2xl bg-ink-3"
+        className="relative size-20 shrink-0 overflow-hidden rounded-2xl bg-surface"
       >
         <Image src={line.image} alt="" fill sizes="80px" className="object-cover" />
       </Link>
@@ -72,13 +72,13 @@ function DrawerLine({ line, index }: { line: CartLine; index: number }) {
           <Link
             href={`/product/${line.slug}`}
             onClick={ui.closeCart}
-            className="line-clamp-2 text-[15px] font-medium leading-snug hover:text-lime"
+            className="line-clamp-2 text-[15px] font-medium leading-snug hover:text-brand"
           >
             {line.name}
           </Link>
           <span className="shrink-0 font-medium tabular-nums">{formatINR(line.price * line.qty)}</span>
         </div>
-        <p className="mt-0.5 truncate text-sm text-fog">{line.variantLabel}</p>
+        <p className="mt-0.5 truncate text-sm text-muted">{line.variantLabel}</p>
         <div className="mt-2.5 flex items-center justify-between">
           <QtyStepper
             size="sm"
@@ -91,7 +91,7 @@ function DrawerLine({ line, index }: { line: CartLine; index: number }) {
             type="button"
             onClick={() => removeWithUndo(line, index)}
             aria-label={`Remove ${line.name}`}
-            className="grid size-8 place-items-center rounded-full text-mist transition-colors hover:bg-white/10 hover:text-ember"
+            className="grid size-8 place-items-center rounded-full text-subtle transition-colors hover:bg-black/[0.06] hover:text-danger"
           >
             <TrashGlyph size={16} />
           </button>
@@ -113,14 +113,14 @@ export function CartDrawer() {
           <motion.button
             type="button"
             aria-label="Close cart"
-            className="absolute inset-0 cursor-default bg-ink/70 backdrop-blur-sm"
+            className="absolute inset-0 cursor-default bg-black/30 backdrop-blur-sm"
             onClick={ui.closeCart}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           />
           <motion.aside
-            className="absolute inset-y-0 right-0 flex w-full max-w-[440px] flex-col border-l border-line-strong bg-ink-2 shadow-2xl shadow-black"
+            className="absolute inset-y-0 right-0 flex w-full max-w-[440px] flex-col border-l border-line bg-canvas shadow-2xl shadow-black/15"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
@@ -128,9 +128,9 @@ export function CartDrawer() {
           >
             <div className="flex items-center justify-between border-b border-line px-6 py-5">
               <h2 className="flex items-center gap-2.5 text-lg font-semibold">
-                <CartIcon size={22} className="text-lime" playOnView />
+                <CartIcon size={22} className="text-brand" playOnView />
                 Your cart
-                <span className="text-fog">({totals.itemCount})</span>
+                <span className="text-muted">({totals.itemCount})</span>
               </h2>
               <button
                 type="button"
@@ -145,11 +145,11 @@ export function CartDrawer() {
 
             {lines.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
-                <span className="grid size-20 place-items-center rounded-full border border-line bg-ink-3 text-lime">
+                <span className="grid size-20 place-items-center rounded-full border border-line bg-surface text-brand">
                   <CartIcon size={34} loop />
                 </span>
                 <p className="text-xl font-medium">Your cart is empty</p>
-                <p className="text-fog">
+                <p className="text-muted">
                   Certified laptops from ₹16,013 are waiting. Pick one and it lands here.
                 </p>
                 <CtaLink href="/shop" onClick={ui.closeCart}>
@@ -171,12 +171,12 @@ export function CartDrawer() {
                   </ul>
                 </div>
 
-                <div className="space-y-4 border-t border-line bg-ink-2 px-6 py-5">
+                <div className="space-y-4 border-t border-line bg-canvas px-6 py-5">
                   <div className="flex items-end justify-between">
                     <div>
-                      <p className="text-sm text-fog">Subtotal</p>
+                      <p className="text-sm text-muted">Subtotal</p>
                       {totals.productSavings > 0 && (
-                        <p className="text-sm text-lime">
+                        <p className="text-sm text-sale">
                           You save {formatINR(totals.productSavings)}
                         </p>
                       )}
@@ -195,7 +195,7 @@ export function CartDrawer() {
                       Checkout
                     </CtaLink>
                   </div>
-                  <p className="flex items-center justify-center gap-2 text-xs text-mist">
+                  <p className="flex items-center justify-center gap-2 text-xs text-subtle">
                     <LockIcon size={14} /> Coupons, delivery and add-ons on the next step
                   </p>
                 </div>
