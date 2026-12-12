@@ -125,7 +125,7 @@ async function ProductContent({ params }: Pick<Props, "params">) {
           <ul className="mt-4 space-y-2.5">
             {product.inBox.map((item) => (
               <li key={item} className="flex items-center gap-3 text-muted">
-                <span className="grid size-5 place-items-center rounded-full bg-brand text-white">
+                <span className="grid size-5 place-items-center rounded-full bg-action text-accent-on-dark">
                   <CheckGlyph size={12} strokeWidth={3} />
                 </span>
                 {item}

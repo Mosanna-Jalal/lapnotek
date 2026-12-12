@@ -64,7 +64,7 @@ function LineRow({ line, index }: { line: CartLine; index: number }) {
               <p className="font-semibold text-[11px] uppercase tracking-wider text-subtle">{line.brand}</p>
               <Link
                 href={`/product/${line.slug}`}
-                className="mt-1 block text-lg font-medium leading-snug tracking-tight hover:text-brand"
+                className="mt-1 block text-lg font-medium leading-snug tracking-tight hover:text-accent"
               >
                 {line.name}
               </Link>
@@ -83,7 +83,7 @@ function LineRow({ line, index }: { line: CartLine; index: number }) {
           {supportsWarranty(line) && (
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <span className="flex items-center gap-1.5 text-sm text-muted">
-                <ShieldCheckIcon size={16} className="text-brand" /> Warranty
+                <ShieldCheckIcon size={16} className="text-accent" /> Warranty
               </span>
               <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={`Warranty for ${line.name}`}>
                 {WARRANTY_PLANS.map((plan) => {
@@ -98,7 +98,7 @@ function LineRow({ line, index }: { line: CartLine; index: number }) {
                       className={cx(
                         "rounded-full border px-3 py-1 text-xs transition-colors",
                         selected
-                          ? "border-brand bg-brand/10 text-brand"
+                          ? "border-action bg-action text-white"
                           : "border-line-strong text-muted hover:text-ink",
                       )}
                     >
@@ -128,7 +128,7 @@ function LineRow({ line, index }: { line: CartLine; index: number }) {
                   cart.saveForLater(line.key);
                   toast("Saved for later", { tone: "info" });
                 }}
-                className="flex items-center gap-1.5 rounded-full px-3 py-2 transition-colors hover:bg-black/[0.04] hover:text-ink"
+                className="flex items-center gap-1.5 rounded-full px-3 py-2 transition-colors hover:bg-ink/[0.04] hover:text-ink"
               >
                 <BookmarkGlyph size={15} /> <span className="hidden sm:inline">Save for later</span>
               </button>
@@ -139,7 +139,7 @@ function LineRow({ line, index }: { line: CartLine; index: number }) {
                     cart.moveToWishlist(line.key);
                     toast("Moved to your wishlist");
                   }}
-                  className="flex items-center gap-1.5 rounded-full px-3 py-2 transition-colors hover:bg-black/[0.04] hover:text-ink"
+                  className="flex items-center gap-1.5 rounded-full px-3 py-2 transition-colors hover:bg-ink/[0.04] hover:text-ink"
                 >
                   <HeartIcon size={15} /> <span className="hidden sm:inline">Wishlist</span>
                 </button>
@@ -148,7 +148,7 @@ function LineRow({ line, index }: { line: CartLine; index: number }) {
                 type="button"
                 onClick={() => removeWithUndo(line, index)}
                 aria-label={`Remove ${line.name}`}
-                className="flex items-center gap-1.5 rounded-full px-3 py-2 transition-colors hover:bg-black/[0.04] hover:text-danger"
+                className="flex items-center gap-1.5 rounded-full px-3 py-2 transition-colors hover:bg-ink/[0.04] hover:text-danger"
               >
                 <TrashGlyph size={15} /> <span className="hidden sm:inline">Remove</span>
               </button>
@@ -180,10 +180,10 @@ function Toggle({
       <label
         className={cx(
           "flex cursor-pointer items-center gap-4 rounded-2xl border p-5 transition-colors",
-          checked ? "border-brand bg-brand/[0.05]" : "border-line hover:border-line-strong",
+          checked ? "border-action bg-surface" : "border-line hover:border-line-strong",
         )}
       >
-        <span className="grid size-11 shrink-0 place-items-center rounded-2xl border border-line-strong bg-surface text-brand">
+        <span className="grid size-11 shrink-0 place-items-center rounded-2xl border border-line-strong bg-canvas text-accent">
           {icon}
         </span>
         <span className="min-w-0 flex-1">
@@ -200,8 +200,8 @@ function Toggle({
         <span
           aria-hidden="true"
           className={cx(
-            "relative h-7 w-12 shrink-0 rounded-full transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand",
-            checked ? "bg-brand" : "bg-black/15",
+            "relative h-7 w-12 shrink-0 rounded-full transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent",
+            checked ? "bg-action" : "bg-ink/15",
           )}
         >
           <motion.span
@@ -251,14 +251,14 @@ function CouponBox({ offers, itemsTotal, coupon }: { offers: Coupon[]; itemsTota
   return (
     <div>
       <p className="flex items-center gap-2 font-medium">
-        <TagIcon size={20} className="text-brand" playOnView /> Coupon
+        <TagIcon size={20} className="text-accent" playOnView /> Coupon
       </p>
 
       {coupon ? (
         <div className="mt-3">
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-dashed border-brand/50 bg-brand/[0.05] px-4 py-3">
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-dashed border-accent-fill bg-accent-soft px-4 py-3">
             <span className="min-w-0">
-              <span className="block font-mono text-sm font-semibold tracking-wider text-brand">
+              <span className="block font-mono text-sm font-semibold tracking-wider">
                 {coupon.code}
               </span>
               <span className="block truncate text-xs text-muted">{coupon.description}</span>
@@ -270,7 +270,7 @@ function CouponBox({ offers, itemsTotal, coupon }: { offers: Coupon[]; itemsTota
                 toast("Coupon removed", { tone: "info" });
               }}
               aria-label={`Remove coupon ${coupon.code}`}
-              className="grid size-8 shrink-0 place-items-center rounded-full text-muted hover:bg-black/[0.06] hover:text-ink"
+              className="grid size-8 shrink-0 place-items-center rounded-full text-muted hover:bg-ink/[0.06] hover:text-ink"
             >
               <CloseGlyph size={15} />
             </button>
@@ -300,7 +300,7 @@ function CouponBox({ offers, itemsTotal, coupon }: { offers: Coupon[]; itemsTota
               autoComplete="off"
               aria-invalid={Boolean(error)}
               aria-describedby={error ? "coupon-error" : undefined}
-              className="h-11 min-w-0 flex-1 rounded-full border border-line-strong bg-canvas px-5 font-mono text-sm tracking-wider outline-none placeholder:font-sans placeholder:tracking-normal placeholder:text-subtle focus:border-brand"
+              className="h-11 min-w-0 flex-1 rounded-full border border-line-strong bg-canvas px-5 font-mono text-sm tracking-wider outline-none placeholder:font-sans placeholder:tracking-normal placeholder:text-subtle focus:border-ink"
             />
             <button type="submit" disabled={pending} className={buttonClass("secondary", "sm", "h-11 px-5")}>
               {pending ? "Checking…" : "Apply"}
@@ -320,13 +320,13 @@ function CouponBox({ offers, itemsTotal, coupon }: { offers: Coupon[]; itemsTota
                     type="button"
                     disabled={pending}
                     onClick={() => apply(offer.code)}
-                    className="flex w-full items-center justify-between gap-3 rounded-2xl border border-line px-4 py-2.5 text-left transition-colors hover:border-brand/40"
+                    className="flex w-full items-center justify-between gap-3 rounded-2xl border border-line px-4 py-2.5 text-left transition-colors hover:border-accent-fill"
                   >
                     <span className="min-w-0">
                       <span className="block font-mono text-xs font-semibold tracking-wider">{offer.code}</span>
                       <span className="block truncate text-xs text-muted">{offer.description}</span>
                     </span>
-                    <span className={cx("shrink-0 text-xs font-medium", eligible ? "text-brand" : "text-subtle")}>
+                    <span className={cx("shrink-0 text-xs font-medium", eligible ? "text-accent" : "text-subtle")}>
                       {eligible ? "Apply" : `Add ${formatINR(offer.minSubtotal - itemsTotal)}`}
                     </span>
                   </button>
@@ -346,7 +346,7 @@ function DeliveryPicker({ itemsTotal }: { itemsTotal: number }) {
   return (
     <fieldset>
       <legend className="flex items-center gap-2 font-medium">
-        <TruckIcon size={20} className="text-brand" playOnView /> Delivery
+        <TruckIcon size={20} className="text-accent" playOnView /> Delivery
       </legend>
       <div className="mt-3 space-y-2">
         {DELIVERY_OPTIONS.map((option) => {
@@ -357,7 +357,7 @@ function DeliveryPicker({ itemsTotal }: { itemsTotal: number }) {
               key={option.id}
               className={cx(
                 "flex cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 transition-colors",
-                selected ? "border-brand bg-brand/[0.05]" : "border-line hover:border-line-strong",
+                selected ? "border-action bg-canvas" : "border-line hover:border-line-strong",
               )}
             >
               <input
@@ -370,8 +370,8 @@ function DeliveryPicker({ itemsTotal }: { itemsTotal: number }) {
               />
               <span
                 className={cx(
-                  "grid size-5 shrink-0 place-items-center rounded-full border peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-brand",
-                  selected ? "border-brand bg-brand text-white" : "border-line-strong",
+                  "grid size-5 shrink-0 place-items-center rounded-full border peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-accent",
+                  selected ? "border-action bg-action text-accent-on-dark" : "border-line-strong",
                 )}
               >
                 {selected && <CheckGlyph size={12} strokeWidth={3} />}
@@ -380,7 +380,7 @@ function DeliveryPicker({ itemsTotal }: { itemsTotal: number }) {
                 <span className="block text-[15px] font-medium">{option.label}</span>
                 <span className="block text-xs text-muted">{option.detail}</span>
               </span>
-              <span className={cx("text-sm tabular-nums", free && "font-medium text-brand")}>
+              <span className={cx("text-sm tabular-nums", free && "font-medium text-accent")}>
                 {free ? "Free" : formatINR(option.fee)}
               </span>
             </label>
@@ -417,7 +417,7 @@ export function TotalsList({ totals, couponCode }: { totals: Totals; couponCode?
       {rows.map((row) => (
         <div key={row.label} className="flex items-center justify-between gap-4">
           <dt className="text-muted">{row.label}</dt>
-          <dd className={cx("tabular-nums", row.tone === "save" && "text-sale")}>{row.value}</dd>
+          <dd className={cx("tabular-nums", row.tone === "save" && "text-accent")}>{row.value}</dd>
         </div>
       ))}
       <div className="flex items-end justify-between gap-4 border-t border-line pt-4">
@@ -487,7 +487,7 @@ export function CartView({ offers, extras }: { offers: Coupon[]; extras: Product
           {hydrated && lines.length > 0 && (
             <p className="mt-3 text-muted">
               {totals.itemCount} item{totals.itemCount === 1 ? "" : "s"} · you are saving{" "}
-              <span className="font-medium text-sale">{formatINR(totals.savings)}</span>
+              <span className="font-medium text-accent">{formatINR(totals.savings)}</span>
             </p>
           )}
         </div>
@@ -502,7 +502,7 @@ export function CartView({ offers, extras }: { offers: Coupon[]; extras: Product
         <CartSkeleton />
       ) : lines.length === 0 ? (
         <div className="mt-10 rounded-3xl border border-line bg-surface px-6 py-20 text-center">
-          <span className="mx-auto grid size-20 place-items-center rounded-full border border-line-strong bg-surface text-brand">
+          <span className="mx-auto grid size-20 place-items-center rounded-full border border-line-strong bg-surface text-accent">
             <CartIcon size={36} loop />
           </span>
           <p className="mt-6 text-2xl font-medium tracking-tight">Nothing in here yet</p>
@@ -563,7 +563,7 @@ export function CartView({ offers, extras }: { offers: Coupon[]; extras: Product
                 value={state.note}
                 onChange={(e) => cart.setNote(e.target.value)}
                 placeholder="Preferred delivery time, software to install, a gift message…"
-                className="mt-2 w-full resize-none rounded-2xl border border-line-strong bg-canvas px-5 py-3 outline-none placeholder:text-subtle focus:border-brand"
+                className="mt-2 w-full resize-none rounded-2xl border border-line-strong bg-canvas px-5 py-3 outline-none placeholder:text-subtle focus:border-ink"
               />
             </section>
           </div>
@@ -578,7 +578,7 @@ export function CartView({ offers, extras }: { offers: Coupon[]; extras: Product
               </div>
 
               {totals.savings > 0 && (
-                <p className="rounded-2xl bg-sale/10 px-4 py-3 text-center text-sm text-sale">
+                <p className="rounded-2xl bg-accent-soft px-4 py-3 text-center text-sm font-medium text-accent">
                   You save {formatINR(totals.savings)} on this order
                 </p>
               )}
@@ -590,7 +590,7 @@ export function CartView({ offers, extras }: { offers: Coupon[]; extras: Product
                 or pay about {formatINR(totals.emiPerMonth)}/month with 12-month EMI
               </p>
               <p className="flex items-center justify-center gap-2 text-xs text-muted">
-                <LockIcon size={14} className="text-brand" /> Secure checkout · UPI, cards, net banking, pay on delivery
+                <LockIcon size={14} className="text-accent" /> Secure checkout · UPI, cards, net banking, pay on delivery
               </p>
             </div>
             <Link href="/shop" className="mt-4 block text-center text-sm text-muted underline-offset-4 hover:text-ink hover:underline">
@@ -633,7 +633,7 @@ export function CartView({ offers, extras }: { offers: Coupon[]; extras: Product
                           cart.moveToCart(line.key);
                           toast("Moved back to your cart");
                         }}
-                        className="font-medium text-brand hover:underline"
+                        className="font-medium text-accent hover:underline"
                       >
                         Move to cart
                       </button>

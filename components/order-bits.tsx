@@ -30,7 +30,7 @@ export function CopyButton({ value }: { value: string }) {
           toast("Could not copy. Select the ID and copy it manually.", { tone: "error" });
         }
       }}
-      className="rounded-full bg-black/[0.06] px-4 py-2 text-sm font-medium transition-colors hover:bg-black/10"
+      className="rounded-full bg-ink/[0.06] px-4 py-2 text-sm font-medium transition-colors hover:bg-ink/10"
     >
       {copied ? "Copied" : "Copy"}
     </button>
@@ -71,10 +71,10 @@ export function TrackForm() {
           spellCheck={false}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? "track-error" : undefined}
-          className="h-14 flex-1 rounded-full border border-line-strong bg-canvas px-6 font-mono text-lg tracking-widest outline-none placeholder:text-subtle focus:border-brand"
+          className="h-14 flex-1 rounded-full border border-line-strong bg-canvas px-6 font-mono text-lg tracking-widest outline-none placeholder:text-subtle focus:border-ink"
         />
         <button type="submit" className={buttonClass("primary", "lg")}>
-          <SearchIcon size={18} strokeWidth={1.9} /> Track order
+          <SearchIcon size={18} strokeWidth={1.9} className="text-accent-on-dark" /> Track order
         </button>
       </div>
       {error && (
@@ -166,7 +166,7 @@ const ENQUIRY_TYPES = [
 type EnquiryType = (typeof ENQUIRY_TYPES)[number]["id"];
 
 const fieldClass =
-  "w-full rounded-2xl border border-line-strong bg-canvas px-4 outline-none transition-colors placeholder:text-subtle focus:border-brand aria-[invalid=true]:border-danger";
+  "w-full rounded-2xl border border-line-strong bg-canvas px-4 outline-none transition-colors placeholder:text-subtle focus:border-ink aria-[invalid=true]:border-danger";
 
 export function EnquiryForm() {
   const params = useSearchParams();
@@ -182,10 +182,10 @@ export function EnquiryForm() {
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-3xl border border-brand/40 bg-brand/[0.05] p-8 text-center"
+        className="rounded-3xl border border-accent-fill bg-accent-soft p-8 text-center"
         role="status"
       >
-        <span className="mx-auto grid size-14 place-items-center rounded-full bg-brand text-white">
+        <span className="mx-auto grid size-14 place-items-center rounded-full bg-action text-accent-on-dark">
           <CheckGlyph size={26} strokeWidth={2.5} />
         </span>
         <p className="mt-5 text-2xl font-semibold tracking-tight">Request received</p>
@@ -214,10 +214,16 @@ export function EnquiryForm() {
               onClick={() => setPicked(id)}
               className={cx(
                 "flex items-center gap-2.5 rounded-2xl border px-4 py-3 text-left text-[15px] font-medium transition-colors",
-                selected ? "border-brand bg-brand text-white" : "border-line-strong text-muted hover:text-ink",
+                selected ? "border-action bg-action text-white" : "border-line-strong text-muted hover:text-ink",
               )}
             >
-              <Icon size={20} active={selected} strokeWidth={1.8} /> {label}
+              <Icon
+                size={20}
+                active={selected}
+                strokeWidth={1.8}
+                className={selected ? "text-accent-on-dark" : undefined}
+              />
+              {label}
             </button>
           );
         })}

@@ -26,11 +26,11 @@ export function AnnouncementBar() {
     { Icon: HeadsetIcon, text: `Sales ${site.phones[0].display}` },
   ];
   return (
-    <div className="relative z-50 bg-ink text-[13px] text-white/90">
+    <div className="relative z-50 bg-action text-[13px] text-white/90">
       <Marquee>
         {items.map(({ Icon, text }) => (
           <span key={text} className="flex items-center gap-2 whitespace-nowrap px-7 py-2.5">
-            <Icon size={16} className="text-white" loop />
+            <Icon size={16} className="text-accent-on-dark" loop />
             {text}
           </span>
         ))}
@@ -73,7 +73,7 @@ async function DataSourceNote() {
   const source = await getDataSource();
   return (
     <span className="inline-flex items-center gap-2 rounded-full border border-line px-2.5 py-1 font-semibold text-[11px] uppercase tracking-wider text-subtle">
-      <span className={source === "mongodb" ? "size-1.5 rounded-full bg-brand" : "size-1.5 rounded-full bg-danger"} />
+      <span className={source === "mongodb" ? "size-1.5 rounded-full bg-accent-fill" : "size-1.5 rounded-full bg-danger"} />
       {source === "mongodb" ? "Catalogue: MongoDB" : "Catalogue: demo data"}
     </span>
   );
@@ -97,7 +97,7 @@ export function Footer() {
           >
             <span className="text-2xl font-semibold tabular-nums">{site.rating.value}</span>
             <span>
-              <span className="flex gap-0.5 text-star">
+              <span className="flex gap-0.5 text-accent-fill">
                 {Array.from({ length: 5 }, (_, i) => (
                   <StarGlyph key={i} size={13} />
                 ))}
@@ -136,12 +136,12 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="flex gap-3 transition-colors hover:text-ink"
               >
-                <MapPinIcon size={20} className="mt-0.5 text-brand" />
+                <MapPinIcon size={20} className="mt-0.5 text-accent" />
                 <span>{fullAddress}</span>
               </a>
             </IconHover>
             <IconHover as="li" className="flex gap-3">
-              <ClockIcon size={20} className="mt-0.5 text-brand" />
+              <ClockIcon size={20} className="mt-0.5 text-accent" />
               <span>
                 {site.hours.label}, {site.hours.open} – {site.hours.close}
               </span>
@@ -149,7 +149,7 @@ export function Footer() {
             {site.phones.map((phone) => (
               <IconHover as="li" key={phone.tel}>
                 <a href={`tel:${phone.tel}`} className="flex gap-3 transition-colors hover:text-ink">
-                  <PhoneIcon size={20} className="mt-0.5 text-brand" />
+                  <PhoneIcon size={20} className="mt-0.5 text-accent" />
                   <span>
                     <span className="text-subtle">{phone.label}</span> {phone.display}
                   </span>
@@ -163,7 +163,7 @@ export function Footer() {
                 rel="noopener noreferrer"
                 className="flex gap-3 transition-colors hover:text-ink"
               >
-                <ChatIcon size={20} className="mt-0.5 text-brand" />
+                <ChatIcon size={20} className="mt-0.5 text-accent" />
                 <span>Chat on WhatsApp</span>
               </a>
             </IconHover>

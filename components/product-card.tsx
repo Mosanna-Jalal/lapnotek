@@ -10,7 +10,7 @@ import { cx, formatINR } from "@/lib/format";
 import { discountPercent } from "@/lib/pricing";
 import { toast, ui } from "@/lib/ui-store";
 import { CartIcon, HeartIcon, useHover } from "./motion-icons";
-import { CheckGlyph, GradeBadge, Rating } from "./ui";
+import { CheckGlyph, GradeBadge, OffBadge, Rating } from "./ui";
 
 /** Adds the default configuration of a product and confirms with a toast. */
 export function quickAdd(product: ProductSummary) {
@@ -95,12 +95,12 @@ export function AddButton({ product, className }: { product: ProductSummary; cla
       }}
       aria-label={soldOut ? `${product.name} is sold out` : `Add ${product.name} to cart`}
       className={cx(
-        "relative grid h-11 min-w-11 place-items-center overflow-hidden rounded-full px-3 text-sm font-medium transition-colors",
+        "relative grid h-11 min-w-11 shrink-0 place-items-center overflow-hidden rounded-full px-3 text-sm font-medium transition-colors",
         soldOut
           ? "border border-line text-subtle"
           : done
-            ? "bg-ink text-white"
-            : "bg-brand text-white hover:bg-brand-strong",
+            ? "bg-accent-on-dark text-ink"
+            : "bg-action text-white shadow-plate hover:bg-action-hover",
         className,
       )}
     >
@@ -126,7 +126,7 @@ export function AddButton({ product, className }: { product: ProductSummary; cla
             exit={{ y: -10, opacity: 0 }}
             transition={{ duration: 0.18 }}
           >
-            <CartIcon size={18} active={hovered} strokeWidth={1.9} />
+            <CartIcon size={18} active={hovered} strokeWidth={1.9} className="text-accent-on-dark" />
             Add
           </motion.span>
         )}
@@ -150,7 +150,7 @@ export function ProductCard({
   return (
     <article
       className={cx(
-        "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-canvas transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_16px_36px_-16px_rgb(16_20_26/0.2)]",
+        "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-canvas transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_16px_36px_-16px_rgb(15_21_34/0.24)]",
         className,
       )}
     >
@@ -180,10 +180,10 @@ export function ProductCard({
         )}
       </Link>
 
-      <div className="pointer-events-none absolute left-3 top-3 flex flex-wrap gap-1.5">
+      <div className="pointer-events-none absolute left-3 right-14 top-3 flex flex-wrap gap-1.5">
         {product.grade && <GradeBadge grade={product.grade} />}
         {product.badge && (
-          <span className="rounded-full bg-ink px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white">
+          <span className="rounded-full bg-action px-2.5 py-1 text-[11px] font-semibold tracking-wide text-accent-on-dark">
             {product.badge}
           </span>
         )}
@@ -198,7 +198,7 @@ export function ProductCard({
           <Rating value={product.rating} count={product.reviews} className="text-xs" />
         </div>
         <h3 className="mt-2 text-[17px] font-medium leading-snug tracking-tight">
-          <Link href={href} prefetch className="hover:text-brand">
+          <Link href={href} prefetch className="hover:text-accent">
             {product.name}
           </Link>
         </h3>
@@ -217,7 +217,7 @@ export function ProductCard({
             {off > 0 && (
               <p className="mt-0.5 text-sm tabular-nums">
                 <span className="text-subtle line-through">{formatINR(product.mrp)}</span>{" "}
-                <span className="font-medium text-sale">{off}% off</span>
+                <OffBadge percent={off} />
               </p>
             )}
           </div>

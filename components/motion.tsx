@@ -166,7 +166,13 @@ export function CtaLink({
   return (
     <Link {...link} {...bind} className={buttonClass(variant, size, className)}>
       {children}
-      {arrow && <ArrowIcon active={hovered} size={18} />}
+      {arrow && (
+        <ArrowIcon
+          active={hovered}
+          size={18}
+          className={variant === "primary" ? "text-accent-on-dark" : undefined}
+        />
+      )}
     </Link>
   );
 }

@@ -53,7 +53,7 @@ function timeline(order: Order) {
 function OrderMissing({ id }: { id: string }) {
   return (
     <div className="mx-auto max-w-xl rounded-3xl border border-line bg-surface px-6 py-16 text-center">
-      <span className="mx-auto grid size-20 place-items-center rounded-full border border-line-strong bg-surface text-brand">
+      <span className="mx-auto grid size-20 place-items-center rounded-full border border-line-strong bg-surface text-accent">
         <SearchIcon size={34} loop />
       </span>
       <h1 className="mt-6 text-3xl font-semibold tracking-tight">We could not find that order</h1>
@@ -86,7 +86,7 @@ async function OrderContent({ params }: Pick<PageProps<"/order/[id]">, "params">
   return (
     <>
       <div className="mx-auto max-w-2xl text-center">
-        <div className="flex justify-center text-brand">
+        <div className="flex justify-center text-accent-fill">
           <SuccessMark size={104} />
         </div>
         <h1 className="mt-8 text-balance text-4xl font-semibold tracking-tight sm:text-6xl">
@@ -107,7 +107,7 @@ async function OrderContent({ params }: Pick<PageProps<"/order/[id]">, "params">
         <div className="space-y-6">
           <section className="rounded-3xl border border-line bg-surface p-6 sm:p-8">
             <h2 className="flex items-center gap-2.5 text-xl font-semibold">
-              <TruckIcon size={24} className="text-brand" loop /> What happens next
+              <TruckIcon size={24} className="text-accent" loop /> What happens next
             </h2>
             <ol className="mt-7">
               {steps.map((step, i) => (
@@ -116,7 +116,7 @@ async function OrderContent({ params }: Pick<PageProps<"/order/[id]">, "params">
                     <span
                       className={cx(
                         "absolute left-[13px] top-7 h-full w-px",
-                        step.done ? "bg-brand/50" : "bg-line-strong",
+                        step.done ? "bg-action/40" : "bg-line-strong",
                       )}
                       aria-hidden="true"
                     />
@@ -124,7 +124,7 @@ async function OrderContent({ params }: Pick<PageProps<"/order/[id]">, "params">
                   <span
                     className={cx(
                       "relative grid size-7 shrink-0 place-items-center rounded-full border",
-                      step.done ? "border-brand bg-brand text-white" : "border-line-strong bg-canvas",
+                      step.done ? "border-action bg-action text-accent-on-dark" : "border-line-strong bg-canvas",
                     )}
                   >
                     {step.done ? (
@@ -144,7 +144,7 @@ async function OrderContent({ params }: Pick<PageProps<"/order/[id]">, "params">
 
           <section className="rounded-3xl border border-line bg-surface p-6 sm:p-8">
             <h2 className="flex items-center gap-2.5 text-xl font-semibold">
-              <BoxIcon size={24} className="text-brand" playOnView /> Items
+              <BoxIcon size={24} className="text-accent" playOnView /> Items
             </h2>
             <ul className="mt-5 divide-y divide-line">
               {order.items.map((item) => (
@@ -178,14 +178,14 @@ async function OrderContent({ params }: Pick<PageProps<"/order/[id]">, "params">
             <div className="mt-5">
               <TotalsList totals={order.totals} couponCode={order.couponCode} />
             </div>
-            <p className="mt-5 rounded-2xl bg-black/[0.04] px-4 py-3 text-sm text-muted">
+            <p className="mt-5 rounded-2xl bg-ink/[0.04] px-4 py-3 text-sm text-muted">
               {payment.label} · {order.payment === "cod" || order.payment === "store" ? "pay when you receive it" : "demo order, nothing was charged"}
             </p>
           </section>
 
           <section className="rounded-3xl border border-line bg-surface p-6 sm:p-8">
             <h2 className="flex items-center gap-2.5 text-xl font-semibold">
-              <MapPinIcon size={24} className="text-brand" playOnView />
+              <MapPinIcon size={24} className="text-accent" playOnView />
               {order.delivery === "pickup" ? "Pickup" : "Delivering to"}
             </h2>
             <address className="mt-4 not-italic leading-relaxed text-muted">
@@ -222,7 +222,7 @@ async function OrderContent({ params }: Pick<PageProps<"/order/[id]">, "params">
                 rel="noopener noreferrer"
                 className={buttonClass("ghost", "md", "w-full")}
               >
-                <ChatIcon size={18} className="text-brand" /> Ask about this order
+                <ChatIcon size={18} className="text-accent" /> Ask about this order
               </a>
             </IconHover>
           </div>

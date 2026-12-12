@@ -7,26 +7,35 @@
 
 @theme {
   /*
-   * Light theme: white pages and cool greys. Blue marks actions and links; the
-   * warm colours are only for savings and deals. Green appears only in the logo.
+   * Midnight, platinum and brass, after the finishes of premium laptops.
+   * Midnight is for text and anything you can press, platinum for panels and
+   * lines, and brass only for detail: icons, ratings, savings. Green appears
+   * only in the logo.
    */
   --color-canvas: #ffffff;
   --color-surface: #f5f6f8;
-  --color-surface-2: #e9ebef;
-  --color-ink: #10141a;
-  --color-muted: #4d5562;
-  --color-subtle: #646d7b;
-  --color-line: #e3e6ea;
-  --color-line-strong: #ccd1d9;
+  --color-surface-2: #e9ecf1;
+  --color-line: #e3e6ec;
+  --color-line-strong: #c8cdd7;
 
-  --color-brand: #0b5cdd;
-  --color-brand-strong: #0847ad;
-  --color-brand-soft: #eaf2ff;
+  --color-ink: #0f1522;
+  --color-muted: #4a5263;
+  --color-subtle: #616a7a;
 
-  --color-sale: #c2410c;
-  --color-deal: #ffd43b;
-  --color-star: #f2a516;
-  --color-danger: #b42318;
+  --color-action: #141c2f;
+  --color-action-hover: #232d46;
+
+  /* Brass in four strengths: small text and icons, large type and fills, on
+     midnight, and a tint to sit behind brass text. */
+  --color-accent: #7f6239;
+  --color-accent-fill: #a98650;
+  --color-accent-on-dark: #e0c99f;
+  --color-accent-soft: #f6f1e7;
+
+  --color-danger: #a32a35;
+
+  /* A fine top edge of light, so midnight buttons look machined, not flat. */
+  --shadow-plate: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 1px 2px rgb(15 21 34 / 0.24);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -79,12 +88,12 @@
   }
 
   ::selection {
-    background: var(--color-brand);
-    color: #fff;
+    background: var(--color-accent-on-dark);
+    color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -137,9 +146,9 @@
 @utility skeleton {
   background: linear-gradient(
     100deg,
-    rgb(16 20 26 / 0.05) 20%,
-    rgb(16 20 26 / 0.1) 40%,
-    rgb(16 20 26 / 0.05) 60%
+    rgb(15 21 34 / 0.05) 20%,
+    rgb(15 21 34 / 0.1) 40%,
+    rgb(15 21 34 / 0.05) 60%
   );
   background-size: 200% 100%;
   animation: var(--animate-shimmer);
@@ -194,17 +203,17 @@
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  background: var(--color-brand);
+  background: var(--color-action);
   border: 3px solid #fff;
   box-shadow:
-    0 0 0 1px var(--color-brand),
-    0 4px 12px rgb(0 0 0 / 0.2);
+    0 0 0 1px var(--color-action),
+    0 4px 12px rgb(15 21 34 / 0.25);
 }
 .store-pin i {
   position: absolute;
   inset: -16px;
   border-radius: 9999px;
-  border: 2px solid var(--color-brand);
+  border: 2px solid var(--color-accent-fill);
   animation: pin-pulse 2s ease-out infinite;
 }
 @keyframes pin-pulse {

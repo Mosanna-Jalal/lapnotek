@@ -110,7 +110,7 @@ export function StoreMap({ className }: { className?: string }) {
             <path strokeWidth="8" d="M-20 520 L820 480M-20 60 L820 20" />
           </svg>
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-            <span className="grid size-14 place-items-center rounded-full bg-brand text-white ring-[10px] ring-brand/15">
+            <span className="grid size-14 place-items-center rounded-full bg-action text-accent-on-dark ring-[10px] ring-action/10">
               <MapPinIcon size={26} loop strokeWidth={1.9} />
             </span>
           </div>

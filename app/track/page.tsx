@@ -28,7 +28,7 @@ export default function TrackPage() {
 
         <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <IconHover as="li" className="flex gap-4 rounded-2xl border border-line p-5">
-            <TruckIcon size={24} className="mt-0.5 text-brand" />
+            <TruckIcon size={24} className="mt-0.5 text-accent" />
             <span>
               <span className="block font-medium">Delivery timelines</span>
               <span className="block text-sm text-muted">
@@ -40,9 +40,9 @@ export default function TrackPage() {
           <IconHover as="li">
             <a
               href={`tel:${site.phones[1].tel}`}
-              className="flex h-full gap-4 rounded-2xl border border-line p-5 transition-colors hover:border-brand/40"
+              className="flex h-full gap-4 rounded-2xl border border-line p-5 transition-colors hover:border-accent-fill"
             >
-              <PhoneIcon size={24} className="mt-0.5 text-brand" />
+              <PhoneIcon size={24} className="mt-0.5 text-accent" />
               <span>
                 <span className="block font-medium">Prefer to talk?</span>
                 <span className="block text-sm text-muted">

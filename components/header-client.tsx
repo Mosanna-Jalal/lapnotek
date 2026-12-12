@@ -77,7 +77,7 @@ function IconButton({
       onClick={onClick}
       aria-label={label}
       className={cx(
-        "relative grid size-11 place-items-center rounded-full border border-line text-ink transition-colors hover:border-line-strong hover:bg-black/[0.04]",
+        "relative grid size-11 place-items-center rounded-full border border-line text-ink transition-colors hover:border-line-strong hover:bg-ink/[0.04]",
         className,
       )}
     >
@@ -96,7 +96,7 @@ function CountBadge({ count }: { count: number }) {
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.3, opacity: 0 }}
           transition={{ type: "spring", stiffness: 520, damping: 22 }}
-          className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-brand px-1 text-[11px] font-semibold text-white tabular-nums"
+          className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-action px-1 text-[11px] font-semibold text-white tabular-nums"
         >
           {count}
         </motion.span>
@@ -147,11 +147,11 @@ function SearchOverlay({ index }: { index: ProductSummary[] }) {
       <button
         type="button"
         aria-label="Close search"
-        className="absolute inset-0 cursor-default bg-black/30 backdrop-blur-sm"
+        className="absolute inset-0 cursor-default bg-ink/40 backdrop-blur-sm"
         onClick={close}
       />
       <motion.div
-        className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-line bg-canvas shadow-2xl shadow-black/15"
+        className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-line bg-canvas shadow-2xl shadow-ink/15"
         initial={{ y: -24, scale: 0.97 }}
         animate={{ y: 0, scale: 1 }}
         exit={{ y: -16, scale: 0.98 }}
@@ -184,7 +184,7 @@ function SearchOverlay({ index }: { index: ProductSummary[] }) {
                   key={term}
                   type="button"
                   onClick={() => setQuery(term)}
-                  className="rounded-full border border-line px-3 py-1.5 text-sm text-muted transition-colors hover:border-brand/50 hover:text-ink"
+                  className="rounded-full border border-line px-3 py-1.5 text-sm text-muted transition-colors hover:border-accent-fill hover:text-ink"
                 >
                   {term}
                 </button>
@@ -206,7 +206,7 @@ function SearchOverlay({ index }: { index: ProductSummary[] }) {
                     href={`/product/${p.slug}`}
                     prefetch
                     onClick={close}
-                    className="flex items-center gap-4 rounded-2xl p-2 transition-colors hover:bg-black/[0.04]"
+                    className="flex items-center gap-4 rounded-2xl p-2 transition-colors hover:bg-ink/[0.04]"
                   >
                     <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-surface">
                       <Image src={p.image} alt="" fill sizes="56px" className="object-cover" />
@@ -266,7 +266,7 @@ function MobileMenu() {
           Track an order
         </Link>
         <a href={`tel:${site.phones[0].tel}`} className="flex items-center gap-2 py-1">
-          <PhoneIcon size={18} className="text-brand" /> {site.phones[0].display}
+          <PhoneIcon size={18} className="text-accent" /> {site.phones[0].display}
         </a>
         <p className="text-sm">
           {site.hours.label}, {site.hours.open} – {site.hours.close}
@@ -313,13 +313,13 @@ export function HeaderClient({ index }: { index: ProductSummary[] }) {
         <div className="shell flex h-[72px] items-center gap-6">
           <Logo onClick={ui.closeAll} />
 
-          <nav aria-label="Main" className="ml-4 hidden lg:block">
+          <nav aria-label="Main" className="hidden lg:block xl:ml-4">
             <ul className="flex items-center gap-1">
               {NAV.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="rounded-full px-3.5 py-2 text-[15px] text-muted transition-colors hover:bg-black/[0.04] hover:text-ink"
+                    className="whitespace-nowrap rounded-full px-2.5 py-2 text-[15px] text-muted transition-colors hover:bg-ink/[0.04] hover:text-ink xl:px-3.5"
                   >
                     {item.label}
                   </Link>
@@ -345,7 +345,7 @@ export function HeaderClient({ index }: { index: ProductSummary[] }) {
             <Link
               href="/wishlist"
               aria-label={`Wishlist, ${wishlist.length} item${wishlist.length === 1 ? "" : "s"}`}
-              className="relative hidden size-11 place-items-center rounded-full border border-line transition-colors hover:border-line-strong hover:bg-black/[0.04] sm:grid"
+              className="relative hidden size-11 place-items-center rounded-full border border-line transition-colors hover:border-line-strong hover:bg-ink/[0.04] sm:grid"
             >
               <HeartIcon size={20} />
               <CountBadge count={wishlist.length} />

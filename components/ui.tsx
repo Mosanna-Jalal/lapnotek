@@ -97,7 +97,7 @@ export function Rating({
 }) {
   return (
     <span className={cx("inline-flex items-center gap-1.5 text-sm text-muted", className)}>
-      <StarGlyph className="text-star" />
+      <StarGlyph className="text-accent-fill" />
       <span className="font-medium text-ink tabular-nums">{value.toFixed(1)}</span>
       {count !== undefined && <span className="tabular-nums">({count.toLocaleString("en-IN")})</span>}
     </span>
@@ -113,9 +113,18 @@ const GRADE_COPY: Record<Grade, string> = {
 export function GradeBadge({ grade, withLabel = false }: { grade: Grade; withLabel?: boolean }) {
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-white/90 px-2.5 py-1 text-[11px] font-medium tracking-wide text-ink backdrop-blur">
-      <span className="size-1.5 rounded-full bg-brand" />
+      <span className="size-1.5 rounded-full bg-accent-fill" />
       Grade {grade}
       {withLabel && <span className="text-muted">· {GRADE_COPY[grade]}</span>}
+    </span>
+  );
+}
+
+/** The discount beside a struck-through price. */
+export function OffBadge({ percent }: { percent: number }) {
+  return (
+    <span className="whitespace-nowrap rounded-md bg-accent-soft px-1.5 py-0.5 text-[13px] font-semibold text-accent tabular-nums">
+      {percent}% off
     </span>
   );
 }
@@ -141,7 +150,7 @@ export function PriceTag({
       {off > 0 && (
         <>
           <span className="text-sm text-subtle line-through tabular-nums">{formatINR(mrp)}</span>
-          <span className="text-sm font-medium text-sale tabular-nums">{off}% off</span>
+          <OffBadge percent={off} />
         </>
       )}
     </span>
@@ -150,7 +159,7 @@ export function PriceTag({
 
 /** The short label above a section heading. */
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cx("text-sm font-semibold text-brand", className)}>{children}</p>;
+  return <p className={cx("text-sm font-semibold text-accent", className)}>{children}</p>;
 }
 
 export function SectionHeading({
@@ -179,7 +188,7 @@ export function SectionHeading({
 
 export const buttonStyles = {
   base: "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100",
-  primary: "bg-brand text-white hover:bg-brand-strong",
+  primary: "bg-action text-white shadow-plate hover:bg-action-hover",
   ghost: "border border-line-strong bg-canvas text-ink hover:border-ink/30 hover:bg-surface",
   secondary: "border border-line bg-surface text-ink hover:border-line-strong hover:bg-surface-2",
   md: "h-12 px-6 text-[15px]",
@@ -231,7 +240,7 @@ export function Monogram({ name, className }: { name: string; className?: string
   return (
     <span
       className={cx(
-        "grid size-10 shrink-0 place-items-center rounded-full border border-line-strong bg-surface-2 text-sm font-medium text-brand",
+        "grid size-10 shrink-0 place-items-center rounded-full bg-action text-sm font-medium text-accent-on-dark",
         className,
       )}
       aria-hidden="true"

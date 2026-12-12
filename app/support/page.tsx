@@ -47,19 +47,19 @@ export default function SupportPage() {
               </p>
               <ul className="space-y-4 text-[15px]">
                 <IconHover as="li" className="flex gap-3">
-                  <MapPinIcon size={20} className="mt-0.5 text-brand" />
+                  <MapPinIcon size={20} className="mt-0.5 text-accent" />
                   <span className="leading-relaxed text-muted">{fullAddress}</span>
                 </IconHover>
                 <IconHover as="li" className="flex gap-3">
-                  <ClockIcon size={20} className="mt-0.5 text-brand" />
+                  <ClockIcon size={20} className="mt-0.5 text-accent" />
                   <span className="text-muted">
                     {site.hours.label}, {site.hours.open} – {site.hours.close}
                   </span>
                 </IconHover>
                 {site.phones.map((phone) => (
                   <IconHover as="li" key={phone.tel}>
-                    <a href={`tel:${phone.tel}`} className="flex gap-3 hover:text-brand">
-                      <PhoneIcon size={20} className="mt-0.5 text-brand" />
+                    <a href={`tel:${phone.tel}`} className="flex gap-3 hover:text-accent">
+                      <PhoneIcon size={20} className="mt-0.5 text-accent" />
                       <span>
                         <span className="text-muted">{phone.label}</span>{" "}
                         <span className="tabular-nums">{phone.display}</span>
@@ -84,7 +84,7 @@ export default function SupportPage() {
                     rel="noopener noreferrer"
                     className={buttonClass("ghost", "md", "w-full")}
                   >
-                    <ChatIcon size={18} className="text-brand" /> WhatsApp
+                    <ChatIcon size={18} className="text-accent" /> WhatsApp
                   </a>
                 </IconHover>
               </div>

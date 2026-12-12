@@ -21,7 +21,7 @@ export function QtyStepper({
 }) {
   const max = Math.min(stock, MAX_QTY_PER_LINE);
   const button = cx(
-    "grid place-items-center rounded-full text-ink transition-colors hover:bg-black/[0.06] disabled:text-subtle disabled:hover:bg-transparent",
+    "grid place-items-center rounded-full text-ink transition-colors hover:bg-ink/[0.06] disabled:text-subtle disabled:hover:bg-transparent",
     size === "sm" ? "size-7" : "size-9",
   );
   return (

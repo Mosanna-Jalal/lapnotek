@@ -28,19 +28,19 @@ export function ExpressProgress({ itemsTotal }: { itemsTotal: number }) {
   return (
     <div className="rounded-2xl border border-line bg-surface p-4">
       <p className="flex items-center gap-2 text-sm">
-        <TruckIcon size={20} className="text-brand" loop={remaining > 0} active={remaining === 0} />
+        <TruckIcon size={20} className="text-accent" loop={remaining > 0} active={remaining === 0} />
         {remaining > 0 ? (
           <span>
             Add <span className="font-semibold text-ink">{formatINR(remaining)}</span> more for free
             express delivery
           </span>
         ) : (
-          <span className="font-medium text-brand">You have unlocked free express delivery</span>
+          <span className="font-medium text-accent">You have unlocked free express delivery</span>
         )}
       </p>
-      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-black/[0.06]">
+      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-ink/[0.06]">
         <motion.div
-          className="h-full rounded-full bg-brand"
+          className="h-full rounded-full bg-accent-fill"
           initial={false}
           animate={{ width: `${progress * 100}%` }}
           transition={{ type: "spring", stiffness: 120, damping: 20 }}
@@ -72,7 +72,7 @@ function DrawerLine({ line, index }: { line: CartLine; index: number }) {
           <Link
             href={`/product/${line.slug}`}
             onClick={ui.closeCart}
-            className="line-clamp-2 text-[15px] font-medium leading-snug hover:text-brand"
+            className="line-clamp-2 text-[15px] font-medium leading-snug hover:text-accent"
           >
             {line.name}
           </Link>
@@ -91,7 +91,7 @@ function DrawerLine({ line, index }: { line: CartLine; index: number }) {
             type="button"
             onClick={() => removeWithUndo(line, index)}
             aria-label={`Remove ${line.name}`}
-            className="grid size-8 place-items-center rounded-full text-subtle transition-colors hover:bg-black/[0.06] hover:text-danger"
+            className="grid size-8 place-items-center rounded-full text-subtle transition-colors hover:bg-ink/[0.06] hover:text-danger"
           >
             <TrashGlyph size={16} />
           </button>
@@ -113,14 +113,14 @@ export function CartDrawer() {
           <motion.button
             type="button"
             aria-label="Close cart"
-            className="absolute inset-0 cursor-default bg-black/30 backdrop-blur-sm"
+            className="absolute inset-0 cursor-default bg-ink/40 backdrop-blur-sm"
             onClick={ui.closeCart}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           />
           <motion.aside
-            className="absolute inset-y-0 right-0 flex w-full max-w-[440px] flex-col border-l border-line bg-canvas shadow-2xl shadow-black/15"
+            className="absolute inset-y-0 right-0 flex w-full max-w-[440px] flex-col border-l border-line bg-canvas shadow-2xl shadow-ink/15"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
@@ -128,7 +128,7 @@ export function CartDrawer() {
           >
             <div className="flex items-center justify-between border-b border-line px-6 py-5">
               <h2 className="flex items-center gap-2.5 text-lg font-semibold">
-                <CartIcon size={22} className="text-brand" playOnView />
+                <CartIcon size={22} className="text-accent" playOnView />
                 Your cart
                 <span className="text-muted">({totals.itemCount})</span>
               </h2>
@@ -145,7 +145,7 @@ export function CartDrawer() {
 
             {lines.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
-                <span className="grid size-20 place-items-center rounded-full border border-line bg-surface text-brand">
+                <span className="grid size-20 place-items-center rounded-full border border-line bg-surface text-accent">
                   <CartIcon size={34} loop />
                 </span>
                 <p className="text-xl font-medium">Your cart is empty</p>
@@ -176,7 +176,7 @@ export function CartDrawer() {
                     <div>
                       <p className="text-sm text-muted">Subtotal</p>
                       {totals.productSavings > 0 && (
-                        <p className="text-sm text-sale">
+                        <p className="text-sm text-accent">
                           You save {formatINR(totals.productSavings)}
                         </p>
                       )}

@@ -37,23 +37,23 @@ function DealChip({ deal }: { deal: ProductSummary }) {
       href={`/product/${deal.slug}`}
       prefetch
       {...bind}
-      className="flex items-center gap-3 rounded-2xl border border-white/70 bg-white/95 p-2.5 pr-4 shadow-xl shadow-black/15 backdrop-blur transition-colors hover:border-brand/40"
+      className="flex items-center gap-3 rounded-2xl border border-white/70 bg-white/95 p-2.5 pr-4 shadow-xl shadow-ink/15 backdrop-blur transition-colors hover:border-accent-fill"
     >
       <span className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-surface">
         <Image src={deal.image} alt="" fill sizes="64px" className="object-cover" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block font-semibold text-[11px] uppercase tracking-wider text-sale">
+        <span className="block font-semibold text-[11px] uppercase tracking-wider text-accent">
           Deal of the week
         </span>
         <span className="block truncate font-medium">{deal.name}</span>
         <span className="block text-sm text-muted">
           <span className="font-semibold text-ink tabular-nums">{formatINR(deal.price)}</span>{" "}
           <span className="line-through tabular-nums">{formatINR(deal.mrp)}</span>{" "}
-          <span className="text-sale">{discountPercent(deal.price, deal.mrp)}% off</span>
+          <span className="font-medium text-accent">{discountPercent(deal.price, deal.mrp)}% off</span>
         </span>
       </span>
-      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand text-white">
+      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-action text-accent-on-dark">
         <ArrowIcon size={18} active={hovered} />
       </span>
     </Link>
@@ -78,7 +78,7 @@ export function Hero({ deal }: { deal: ProductSummary | null }) {
             className="inline-flex items-center gap-2.5 rounded-full border border-line bg-canvas py-1.5 pl-3 pr-4 text-sm text-muted shadow-sm transition-colors hover:border-line-strong"
           >
             <span className="flex items-center gap-1 font-semibold text-ink">
-              <StarGlyph size={14} className="text-star" /> {site.rating.value}
+              <StarGlyph size={14} className="text-accent-fill" /> {site.rating.value}
             </span>
             <span className="h-4 w-px bg-line-strong" aria-hidden="true" />
             {site.rating.count} Google reviews · {site.address.city}, {site.address.state}
@@ -91,7 +91,7 @@ export function Hero({ deal }: { deal: ProductSummary | null }) {
           >
             Tested. Certified.
             <br />
-            <span className="text-brand">Yours for less.</span>
+            <span className="text-accent-fill">Yours for less.</span>
           </motion.h1>
 
           <motion.p
@@ -113,7 +113,7 @@ export function Hero({ deal }: { deal: ProductSummary | null }) {
               href="/#store"
               className="inline-flex h-14 items-center gap-2 rounded-full border border-line-strong bg-canvas px-7 font-medium transition-colors hover:border-ink/30 hover:bg-surface"
             >
-              <MapPinIcon size={20} className="text-brand" loop />
+              <MapPinIcon size={20} className="text-accent" loop />
               Visit the store
             </Link>
           </motion.div>
@@ -125,20 +125,20 @@ export function Hero({ deal }: { deal: ProductSummary | null }) {
           >
             <div className="pr-4">
               <dt className="text-sm text-muted">Happy customers</dt>
-              <dd className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
+              <dd className="mt-1 text-xl font-semibold tracking-tight sm:text-3xl">
                 {site.customers}
               </dd>
             </div>
             <div className="px-4">
               <dt className="text-sm text-muted">Google rating</dt>
-              <dd className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
+              <dd className="mt-1 text-xl font-semibold tracking-tight sm:text-3xl">
                 <Counter value={site.rating.value} decimals={1} />
-                <span className="text-star">★</span>
+                <span className="text-accent-fill">★</span>
               </dd>
             </div>
             <div className="pl-4">
               <dt className="text-sm text-muted">Quality checks</dt>
-              <dd className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
+              <dd className="mt-1 text-xl font-semibold tracking-tight sm:text-3xl">
                 <Counter value={site.policies.checkpoints} suffix="-point" />
               </dd>
             </div>
@@ -158,25 +158,25 @@ export function Hero({ deal }: { deal: ProductSummary | null }) {
               poster="/media/video/hero.jpg"
               className="absolute inset-0 size-full object-cover object-[72%_50%]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent" />
 
             <motion.div
               initial={{ opacity: 0, x: -24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.9, duration: 0.8, ease: EASE }}
-              className="glass absolute left-4 top-4 flex items-center gap-2.5 rounded-full border border-white/70 py-2 pl-3 pr-4 text-sm shadow-lg shadow-black/10 sm:left-6 sm:top-6"
+              className="glass absolute left-4 top-4 flex items-center gap-2.5 rounded-full border border-white/70 py-2 pl-3 pr-4 text-sm shadow-lg shadow-ink/10 sm:left-6 sm:top-6"
             >
-              <BatteryIcon size={22} className="text-brand" loop />
-              Battery health <span className="font-semibold text-brand">91%</span>
+              <BatteryIcon size={22} className="text-accent" loop />
+              Battery health <span className="font-semibold text-accent">91%</span>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0, x: 24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 1.1, duration: 0.8, ease: EASE }}
-              className="glass absolute right-4 top-[22%] hidden items-center gap-2.5 rounded-full border border-white/70 py-2 pl-3 pr-4 text-sm shadow-lg shadow-black/10 animate-float sm:flex sm:right-6"
+              className="glass absolute right-4 top-[22%] hidden items-center gap-2.5 rounded-full border border-white/70 py-2 pl-3 pr-4 text-sm shadow-lg shadow-ink/10 animate-float sm:flex sm:right-6"
             >
-              <ShieldCheckIcon size={20} className="text-brand" loop />
+              <ShieldCheckIcon size={20} className="text-accent" loop />
               {site.policies.warrantyMonths}-month warranty
             </motion.div>
 
@@ -184,9 +184,9 @@ export function Hero({ deal }: { deal: ProductSummary | null }) {
               initial={{ opacity: 0, x: -24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 1.25, duration: 0.8, ease: EASE }}
-              className="glass absolute left-4 top-[40%] hidden items-center gap-2.5 rounded-full border border-white/70 py-2 pl-3 pr-4 text-sm shadow-lg shadow-black/10 sm:left-6 md:flex"
+              className="glass absolute left-4 top-[40%] hidden items-center gap-2.5 rounded-full border border-white/70 py-2 pl-3 pr-4 text-sm shadow-lg shadow-ink/10 sm:left-6 md:flex"
             >
-              <SparkleIcon size={20} className="text-brand" loop />
+              <SparkleIcon size={20} className="text-accent" loop />
               Grade A+ certified
             </motion.div>
 

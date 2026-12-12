@@ -61,7 +61,7 @@ export function FeaturedTabs({ products }: { products: ProductSummary[] }) {
             {tab === t.id && (
               <motion.span
                 layoutId="featured-pill"
-                className="absolute inset-0 rounded-full bg-brand"
+                className="absolute inset-0 rounded-full bg-action"
                 transition={{ type: "spring", stiffness: 380, damping: 32 }}
               />
             )}
@@ -164,9 +164,9 @@ export function SavingsBars({ price, mrp }: { price: number; mrp: number }) {
           <span>Brand new</span>
           <span className="tabular-nums line-through">{formatINR(mrp)}</span>
         </div>
-        <div className="mt-2 h-3 overflow-hidden rounded-full bg-black/[0.06]">
+        <div className="mt-2 h-3 overflow-hidden rounded-full bg-ink/[0.06]">
           <motion.div
-            className="h-full rounded-full bg-black/20"
+            className="h-full rounded-full bg-ink/20"
             initial={{ width: 0 }}
             animate={{ width: inView ? "100%" : 0 }}
             transition={{ duration: 1.1, ease: EASE }}
@@ -175,12 +175,12 @@ export function SavingsBars({ price, mrp }: { price: number; mrp: number }) {
       </div>
       <div>
         <div className="flex justify-between text-sm">
-          <span className="font-medium text-brand">Lapnotek certified</span>
+          <span className="font-medium text-accent">Lapnotek certified</span>
           <span className="font-semibold tabular-nums">{formatINR(price)}</span>
         </div>
-        <div className="mt-2 h-3 overflow-hidden rounded-full bg-black/[0.06]">
+        <div className="mt-2 h-3 overflow-hidden rounded-full bg-ink/[0.06]">
           <motion.div
-            className="h-full rounded-full bg-brand"
+            className="h-full rounded-full bg-accent-fill"
             initial={{ width: 0 }}
             animate={{ width: inView ? `${ratio * 100}%` : 0 }}
             transition={{ duration: 1.1, delay: 0.25, ease: EASE }}
@@ -205,7 +205,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
               aria-expanded={isOpen}
               aria-controls={`faq-panel-${i}`}
               id={`faq-button-${i}`}
-              className="flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-medium tracking-tight transition-colors hover:text-brand sm:text-xl"
+              className="flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-medium tracking-tight transition-colors hover:text-accent sm:text-xl"
             >
               {item.q}
               <motion.span
@@ -213,7 +213,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
                 transition={{ duration: 0.3 }}
                 className={cx(
                   "grid size-9 shrink-0 place-items-center rounded-full border",
-                  isOpen ? "border-brand bg-brand text-white" : "border-line-strong text-ink",
+                  isOpen ? "border-action bg-action text-accent-on-dark" : "border-line-strong text-ink",
                 )}
               >
                 <ChevronGlyph size={16} />
@@ -253,7 +253,7 @@ export function NewsletterForm() {
         className="flex items-center gap-3 rounded-full border border-line bg-canvas px-5 py-4 text-ink"
         role="status"
       >
-        <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand text-white">
+        <span className="grid size-7 shrink-0 place-items-center rounded-full bg-action text-accent-on-dark">
           <CheckGlyph size={14} />
         </span>
         {state.message}
@@ -276,7 +276,7 @@ export function NewsletterForm() {
           placeholder="you@example.com"
           aria-invalid={state.status === "error"}
           aria-describedby={state.status === "error" ? "newsletter-error" : undefined}
-          className="h-14 flex-1 rounded-full border border-line-strong bg-canvas px-6 outline-none transition-colors placeholder:text-subtle focus:border-brand aria-[invalid=true]:border-danger"
+          className="h-14 flex-1 rounded-full border border-line-strong bg-canvas px-6 outline-none transition-colors placeholder:text-subtle focus:border-ink aria-[invalid=true]:border-danger"
         />
         <button type="submit" disabled={pending} className={buttonClass("primary", "lg")}>
           {pending ? "Adding you…" : "Notify me"}

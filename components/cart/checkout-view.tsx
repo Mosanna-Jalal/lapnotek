@@ -59,7 +59,7 @@ const STATES = [
 ];
 
 const inputClass =
-  "h-12 w-full rounded-2xl border border-line-strong bg-canvas px-4 outline-none transition-colors placeholder:text-subtle focus:border-brand aria-[invalid=true]:border-danger";
+  "h-12 w-full rounded-2xl border border-line-strong bg-canvas px-4 outline-none transition-colors placeholder:text-subtle focus:border-ink aria-[invalid=true]:border-danger";
 
 function Field({
   label,
@@ -102,7 +102,7 @@ function Step({ number, title, children }: { number: number; title: string; chil
   return (
     <section className="rounded-3xl border border-line bg-surface p-6 sm:p-8">
       <h2 className="flex items-center gap-3 text-xl font-semibold tracking-tight">
-        <span className="grid size-8 place-items-center rounded-full bg-brand text-sm font-semibold text-white">
+        <span className="grid size-8 place-items-center rounded-full bg-action text-sm font-semibold text-accent-on-dark">
           {number}
         </span>
         {title}
@@ -133,14 +133,14 @@ function Choice({
     <label
       className={cx(
         "flex cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3.5 transition-colors",
-        checked ? "border-brand bg-brand/[0.05]" : "border-line-strong hover:border-ink/30",
+        checked ? "border-action bg-canvas" : "border-line-strong hover:border-ink/30",
       )}
     >
       <input type="radio" name={name} value={value} checked={checked} onChange={onChange} className="peer sr-only" />
       <span
         className={cx(
-          "grid size-5 shrink-0 place-items-center rounded-full border peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-brand",
-          checked ? "border-brand bg-brand text-white" : "border-line-strong",
+          "grid size-5 shrink-0 place-items-center rounded-full border peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-accent",
+          checked ? "border-action bg-action text-accent-on-dark" : "border-line-strong",
         )}
       >
         {checked && <CheckGlyph size={12} strokeWidth={3} />}
@@ -236,7 +236,7 @@ export function CheckoutView() {
     return (
       <div className="shell pb-8 pt-14">
         <div className="rounded-3xl border border-line bg-surface px-6 py-20 text-center">
-          <span className="mx-auto grid size-20 place-items-center rounded-full border border-line-strong bg-surface text-brand">
+          <span className="mx-auto grid size-20 place-items-center rounded-full border border-line-strong bg-surface text-accent">
             <CartIcon size={36} loop />
           </span>
           <h1 className="mt-6 text-2xl font-medium tracking-tight">
@@ -261,7 +261,7 @@ export function CheckoutView() {
         <h1 className="text-4xl font-semibold tracking-tight sm:text-6xl">
           Checkout
         </h1>
-        <p className="rounded-full border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-medium text-amber-900">
+        <p className="rounded-full border border-accent-fill bg-accent-soft px-4 py-2 text-sm font-medium text-accent">
           Demo checkout: no payment is taken
         </p>
       </div>
@@ -327,7 +327,7 @@ export function CheckoutView() {
                     title={option.label}
                     detail={option.detail}
                     aside={
-                      <span className={cx("text-sm tabular-nums", free && "font-medium text-brand")}>
+                      <span className={cx("text-sm tabular-nums", free && "font-medium text-accent")}>
                         {free ? "Free" : formatINR(option.fee)}
                       </span>
                     }
@@ -345,7 +345,7 @@ export function CheckoutView() {
                   exit={{ opacity: 0, y: -12 }}
                   className="mt-5 flex gap-4 rounded-2xl border border-line bg-surface p-5"
                 >
-                  <MapPinIcon size={24} className="mt-0.5 text-brand" loop />
+                  <MapPinIcon size={24} className="mt-0.5 text-accent" loop />
                   <div>
                     <p className="font-medium">Collect from {site.name}</p>
                     <p className="mt-1 text-sm leading-relaxed text-muted">{fullAddress}</p>
@@ -430,7 +430,7 @@ export function CheckoutView() {
                 type="checkbox"
                 checked={wantsGst}
                 onChange={(e) => setWantsGst(e.target.checked)}
-                className="size-5 accent-brand"
+                className="size-5 accent-action"
               />
               I need a GST invoice for my business
             </label>
@@ -461,7 +461,7 @@ export function CheckoutView() {
           <div className="rounded-3xl border border-line bg-surface p-6 sm:p-7">
             <div className="flex items-center justify-between">
               <h2 className="text-xl font-semibold">Your order</h2>
-              <Link href="/cart" className="text-sm text-brand underline-offset-4 hover:underline">
+              <Link href="/cart" className="text-sm text-accent underline-offset-4 hover:underline">
                 Edit cart
               </Link>
             </div>
@@ -479,7 +479,7 @@ export function CheckoutView() {
                     <span className="block truncate text-[15px] font-medium">{line.name}</span>
                     <span className="block truncate text-sm text-muted">{line.variantLabel}</span>
                     {supportsWarranty(line) && line.warranty !== "standard" && (
-                      <span className="flex items-center gap-1 text-xs text-brand">
+                      <span className="flex items-center gap-1 text-xs text-accent">
                         <ShieldCheckIcon size={12} /> {warrantyPlan(line.warranty).label}
                       </span>
                     )}
@@ -509,7 +509,7 @@ export function CheckoutView() {
                 </>
               ) : (
                 <>
-                  <LockIcon size={18} strokeWidth={1.9} /> Place order · {formatINR(totals.total)}
+                  <LockIcon size={18} strokeWidth={1.9} className="text-accent-on-dark" /> Place order · {formatINR(totals.total)}
                 </>
               )}
             </button>

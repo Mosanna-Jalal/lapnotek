@@ -96,12 +96,12 @@ function Check({
   count?: number;
 }) {
   return (
-    <label className="flex cursor-pointer items-center gap-3 rounded-xl px-2 py-2 text-[15px] transition-colors hover:bg-black/[0.04]">
+    <label className="flex cursor-pointer items-center gap-3 rounded-xl px-2 py-2 text-[15px] transition-colors hover:bg-ink/[0.04]">
       <input type="checkbox" checked={checked} onChange={onChange} className="peer sr-only" />
       <span
         className={cx(
-          "grid size-5 shrink-0 place-items-center rounded-md border transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand",
-          checked ? "border-brand bg-brand text-white" : "border-line-strong",
+          "grid size-5 shrink-0 place-items-center rounded-md border transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent",
+          checked ? "border-action bg-action text-accent-on-dark" : "border-line-strong",
         )}
       >
         {checked && <CheckGlyph size={13} strokeWidth={3} />}
@@ -200,7 +200,7 @@ export function ShopClient({ products }: { products: ProductSummary[] }) {
   const panel = (
     <>
       <Group title="Search">
-        <label className="flex h-11 items-center gap-2.5 rounded-full border border-line-strong bg-canvas px-4 focus-within:border-brand">
+        <label className="flex h-11 items-center gap-2.5 rounded-full border border-line-strong bg-canvas px-4 focus-within:border-ink">
           <SearchIcon size={16} className="text-subtle" />
           <span className="sr-only">Search within results</span>
           <input
@@ -236,7 +236,7 @@ export function ShopClient({ products }: { products: ProductSummary[] }) {
               className={cx(
                 "rounded-full border px-3.5 py-1.5 text-sm transition-colors",
                 filters.use === use.id
-                  ? "border-brand bg-brand text-white"
+                  ? "border-action bg-action text-white"
                   : "border-line-strong text-muted hover:text-ink",
               )}
             >
@@ -279,7 +279,7 @@ export function ShopClient({ products }: { products: ProductSummary[] }) {
               const value = Number(e.target.value);
               update({ max: value >= ceiling ? null : value });
             }}
-            className="mt-3 w-full accent-brand"
+            className="mt-3 w-full accent-action"
           />
         </div>
       </Group>
@@ -316,7 +316,7 @@ export function ShopClient({ products }: { products: ProductSummary[] }) {
               {active && (
                 <motion.span
                   layoutId="shop-category-pill"
-                  className="absolute inset-0 rounded-full bg-brand"
+                  className="absolute inset-0 rounded-full bg-action"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
                 />
               )}
@@ -347,7 +347,7 @@ export function ShopClient({ products }: { products: ProductSummary[] }) {
             >
               <FilterGlyph size={16} /> Filters
               {chips.length > 0 && (
-                <span className="grid size-5 place-items-center rounded-full bg-brand text-[11px] font-semibold text-white">
+                <span className="grid size-5 place-items-center rounded-full bg-action text-[11px] font-semibold text-white">
                   {chips.length}
                 </span>
               )}
@@ -358,7 +358,7 @@ export function ShopClient({ products }: { products: ProductSummary[] }) {
               <select
                 value={filters.sort}
                 onChange={(e) => update({ sort: e.target.value as SortId })}
-                className="h-10 rounded-full border border-line-strong bg-canvas px-4 text-ink outline-none focus:border-brand"
+                className="h-10 rounded-full border border-line-strong bg-canvas px-4 text-ink outline-none focus:border-ink"
               >
                 {SORTS.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -382,7 +382,7 @@ export function ShopClient({ products }: { products: ProductSummary[] }) {
                     exit={{ opacity: 0, scale: 0.8 }}
                     onClick={chip.clear}
                     aria-label={`Remove filter ${chip.label}`}
-                    className="flex items-center gap-1.5 rounded-full border border-brand/40 bg-brand/10 py-1.5 pl-3 pr-2 text-sm text-brand hover:bg-brand/15"
+                    className="flex items-center gap-1.5 rounded-full border border-line-strong bg-surface py-1.5 pl-3 pr-2 text-sm text-ink transition-colors hover:bg-surface-2"
                   >
                     {chip.label} <CloseGlyph size={13} />
                   </motion.button>
@@ -396,7 +396,7 @@ export function ShopClient({ products }: { products: ProductSummary[] }) {
 
           {results.length === 0 ? (
             <div className="mt-10 rounded-3xl border border-line bg-surface px-6 py-20 text-center">
-              <span className="mx-auto grid size-16 place-items-center rounded-full border border-line-strong text-brand">
+              <span className="mx-auto grid size-16 place-items-center rounded-full border border-line-strong text-accent">
                 <SearchIcon size={28} loop />
               </span>
               <p className="mt-6 text-2xl font-medium tracking-tight">Nothing matches those filters</p>
@@ -434,14 +434,14 @@ export function ShopClient({ products }: { products: ProductSummary[] }) {
             <motion.button
               type="button"
               aria-label="Close filters"
-              className="absolute inset-0 cursor-default bg-black/30 backdrop-blur-sm"
+              className="absolute inset-0 cursor-default bg-ink/40 backdrop-blur-sm"
               onClick={() => setSheetOpen(false)}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
             />
             <motion.div
-              className="absolute inset-x-0 bottom-0 flex max-h-[85vh] flex-col rounded-t-3xl border-t border-line bg-canvas shadow-2xl shadow-black/15"
+              className="absolute inset-x-0 bottom-0 flex max-h-[85vh] flex-col rounded-t-3xl border-t border-line bg-canvas shadow-2xl shadow-ink/15"
               initial={{ y: "100%" }}
               animate={{ y: 0 }}
               exit={{ y: "100%" }}

@@ -62,7 +62,7 @@ function Gallery({ product }: { product: Product }) {
         <div className="pointer-events-none absolute left-4 top-4 flex flex-wrap gap-2">
           {product.grade && <GradeBadge grade={product.grade} withLabel />}
           {product.badge && (
-            <span className="rounded-full bg-ink px-3 py-1 text-[11px] font-semibold tracking-wide text-white">
+            <span className="rounded-full bg-action px-3 py-1 text-[11px] font-semibold tracking-wide text-accent-on-dark">
               {product.badge}
             </span>
           )}
@@ -91,7 +91,7 @@ function Gallery({ product }: { product: Product }) {
               aria-current={i === index}
               className={cx(
                 "relative aspect-[4/3] overflow-hidden rounded-2xl border bg-surface transition-[border-color,opacity]",
-                i === index ? "border-brand" : "border-line opacity-60 hover:opacity-100",
+                i === index ? "border-action" : "border-line opacity-60 hover:opacity-100",
               )}
             >
               <Image src={src} alt="" fill sizes="(min-width: 1024px) 14vw, 25vw" className="object-cover" />
@@ -110,7 +110,7 @@ function PincodeCheck() {
   return (
     <div className="rounded-2xl border border-line bg-surface p-5">
       <p className="flex items-center gap-2.5 font-medium">
-        <TruckIcon size={22} className="text-brand" playOnView /> Check delivery to your PIN code
+        <TruckIcon size={22} className="text-accent" playOnView /> Check delivery to your PIN code
       </p>
       <form
         className="mt-3 flex gap-2"
@@ -135,7 +135,7 @@ function PincodeCheck() {
             setResult(null);
           }}
           placeholder="e.g. 823001"
-          className="h-11 min-w-0 flex-1 rounded-full border border-line-strong bg-canvas px-5 tabular-nums outline-none placeholder:text-subtle focus:border-brand"
+          className="h-11 min-w-0 flex-1 rounded-full border border-line-strong bg-canvas px-5 tabular-nums outline-none placeholder:text-subtle focus:border-ink"
         />
         <button type="submit" className={buttonClass("secondary", "sm", "h-11 px-5")}>
           Check
@@ -147,7 +147,7 @@ function PincodeCheck() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className={cx("overflow-hidden text-sm", result.ok ? "text-brand" : "text-danger")}
+            className={cx("overflow-hidden text-sm", result.ok ? "text-ink" : "text-danger")}
             role="status"
           >
             <span className="block pt-3">{result.message}</span>
@@ -220,8 +220,8 @@ export function ProductView({ product }: { product: Product }) {
                 <span className="size-1.5 rounded-full bg-danger" /> Only {variant.stock} left
               </span>
             ) : (
-              <span className="flex items-center gap-2 text-sm text-brand">
-                <span className="size-1.5 rounded-full bg-brand" /> In stock, ships today
+              <span className="flex items-center gap-1.5 text-sm">
+                <CheckGlyph size={15} strokeWidth={2.4} className="text-accent" /> In stock, ships today
               </span>
             )}
           </div>
@@ -233,7 +233,7 @@ export function ProductView({ product }: { product: Product }) {
               {off > 0 && (
                 <>
                   {" "}
-                  · You save <span className="font-medium text-sale">{formatINR(variant.mrp - variant.price)}</span>
+                  · You save <span className="font-medium text-accent">{formatINR(variant.mrp - variant.price)}</span>
                 </>
               )}
               {variant.price >= 10000 && (
@@ -253,7 +253,7 @@ export function ProductView({ product }: { product: Product }) {
                       key={v.id}
                       className={cx(
                         "relative flex cursor-pointer items-center justify-between gap-4 rounded-2xl border px-5 py-4 transition-colors",
-                        selected ? "border-brand bg-brand/[0.05]" : "border-line-strong hover:border-ink/30",
+                        selected ? "border-action bg-surface" : "border-line-strong hover:border-ink/30",
                         v.stock <= 0 && "opacity-50",
                       )}
                     >
@@ -272,7 +272,7 @@ export function ProductView({ product }: { product: Product }) {
                         <span
                           className={cx(
                             "grid size-5 shrink-0 place-items-center rounded-full border peer-focus-visible:outline",
-                            selected ? "border-brand bg-brand text-white" : "border-line-strong",
+                            selected ? "border-action bg-action text-accent-on-dark" : "border-line-strong",
                           )}
                         >
                           {selected && <CheckGlyph size={12} strokeWidth={3} />}
@@ -293,7 +293,7 @@ export function ProductView({ product }: { product: Product }) {
           {isComputer && (
             <fieldset className="mt-7">
               <legend className="flex items-center gap-2 text-sm font-medium text-muted">
-                <ShieldCheckIcon size={18} className="text-brand" /> Warranty
+                <ShieldCheckIcon size={18} className="text-accent" /> Warranty
               </legend>
               <div className="mt-3 grid grid-cols-3 gap-2.5">
                 {WARRANTY_PLANS.map((p) => {
@@ -303,7 +303,7 @@ export function ProductView({ product }: { product: Product }) {
                       key={p.id}
                       className={cx(
                         "cursor-pointer rounded-2xl border px-4 py-3.5 text-center transition-colors",
-                        selected ? "border-brand bg-brand/[0.05]" : "border-line-strong hover:border-ink/30",
+                        selected ? "border-action bg-surface" : "border-line-strong hover:border-ink/30",
                       )}
                     >
                       <input
@@ -316,7 +316,7 @@ export function ProductView({ product }: { product: Product }) {
                       />
                       <span className="block font-medium">{p.label}</span>
                       <span className="block text-xs text-muted">{p.detail}</span>
-                      <span className={cx("mt-1 block text-sm tabular-nums", selected && "text-brand")}>
+                      <span className={cx("mt-1 block text-sm tabular-nums", selected && "text-accent")}>
                         {p.price === 0 ? "Free" : `+ ${formatINR(p.price)}`}
                       </span>
                     </label>
@@ -337,7 +337,7 @@ export function ProductView({ product }: { product: Product }) {
               }}
               className={buttonClass("primary", "lg", "min-w-[200px] flex-1")}
             >
-              <CartIcon size={20} active={cartHover} strokeWidth={1.9} />
+              <CartIcon size={20} active={cartHover} strokeWidth={1.9} className="text-accent-on-dark" />
               {soldOut ? "Sold out" : `Add to cart · ${formatINR(unitTotal * qty)}`}
             </button>
           </div>
@@ -349,7 +349,7 @@ export function ProductView({ product }: { product: Product }) {
             }}
             className={buttonClass("ghost", "lg", "mt-3 w-full")}
           >
-            <BoltIcon size={18} className="text-brand" /> Buy it now
+            <BoltIcon size={18} className="text-accent" /> Buy it now
           </button>
 
           <div className="mt-6">
@@ -364,7 +364,7 @@ export function ProductView({ product }: { product: Product }) {
               { Icon: LockIcon, title: "Secure checkout", note: "UPI, cards, pay on delivery" },
             ].map(({ Icon, title, note }) => (
               <IconHover as="li" key={title} className="flex items-start gap-3 bg-canvas p-4">
-                <Icon size={22} className="mt-0.5 text-brand" />
+                <Icon size={22} className="mt-0.5 text-accent" />
                 <span>
                   <span className="block font-medium">{title}</span>
                   <span className="block text-muted">{note}</span>
@@ -377,13 +377,13 @@ export function ProductView({ product }: { product: Product }) {
             <div className="mt-6 rounded-2xl border border-line bg-surface p-5">
               <div className="flex items-center justify-between">
                 <p className="flex items-center gap-2.5 font-medium">
-                  <BatteryIcon size={24} className="text-brand" playOnView /> Battery health
+                  <BatteryIcon size={24} className="text-accent" playOnView /> Battery health
                 </p>
-                <p className="text-2xl font-semibold tabular-nums text-brand">{product.batteryHealth}%</p>
+                <p className="text-2xl font-semibold tabular-nums">{product.batteryHealth}%</p>
               </div>
-              <div className="mt-3 h-2 overflow-hidden rounded-full bg-black/[0.06]">
+              <div className="mt-3 h-2 overflow-hidden rounded-full bg-ink/[0.06]">
                 <motion.div
-                  className="h-full rounded-full bg-brand"
+                  className="h-full rounded-full bg-accent-fill"
                   initial={{ width: 0 }}
                   whileInView={{ width: `${product.batteryHealth}%` }}
                   viewport={{ once: true }}
@@ -401,7 +401,7 @@ export function ProductView({ product }: { product: Product }) {
       <AnimatePresence>
         {showBar && !soldOut && (
           <motion.div
-            className="glass fixed inset-x-0 bottom-0 z-40 border-t border-line shadow-[0_-8px_24px_-12px_rgb(16_20_26/0.18)] lg:hidden"
+            className="glass fixed inset-x-0 bottom-0 z-40 border-t border-line shadow-[0_-8px_24px_-12px_rgb(15_21_34/0.18)] lg:hidden"
             initial={{ y: "100%" }}
             animate={{ y: 0 }}
             exit={{ y: "100%" }}

@@ -43,7 +43,7 @@ export function BrandStrip() {
             <span className="text-3xl font-semibold tracking-tight text-ink/20 sm:text-4xl">
               {brand}
             </span>
-            <SparkleIcon size={18} className="text-brand/50" loop />
+            <SparkleIcon size={18} className="text-accent-fill/60" loop />
           </span>
         ))}
       </Marquee>
@@ -98,7 +98,7 @@ export function PromiseGrid() {
         {PROMISES.map(({ Icon, title, body }) => (
           <StaggerItem as="li" key={title} className="bg-canvas">
             <IconHover className="group h-full p-8 transition-colors duration-300 hover:bg-surface sm:p-10">
-              <span className="grid size-14 place-items-center rounded-2xl border border-line-strong bg-surface text-brand transition-colors duration-300 group-hover:border-brand/50 group-hover:bg-brand group-hover:text-white">
+              <span className="grid size-14 place-items-center rounded-2xl border border-line-strong bg-surface text-accent transition-colors duration-300 group-hover:border-action group-hover:bg-action group-hover:text-accent-on-dark">
                 <Icon size={28} playOnView />
               </span>
               <h3 className="mt-7 text-xl font-medium tracking-tight">{title}</h3>
@@ -141,8 +141,8 @@ function CategoryTile({
           sizes={sizes}
           className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
         />
-        <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
-        <span className="absolute right-5 top-5 grid size-11 place-items-center rounded-full bg-white/95 text-brand shadow-sm">
+        <span className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" />
+        <span className="absolute right-5 top-5 grid size-11 place-items-center rounded-full bg-white/95 text-accent shadow-sm">
           <Icon size={22} />
         </span>
         <span className="relative flex items-end justify-between gap-4">
@@ -150,7 +150,7 @@ function CategoryTile({
             <span className="block text-2xl font-semibold tracking-tight">{label}</span>
             <span className="mt-1 block text-sm text-white/80">{note}</span>
           </span>
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white/20 text-white backdrop-blur transition-colors group-hover:bg-white group-hover:text-brand">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-white/20 text-white backdrop-blur transition-colors group-hover:bg-white group-hover:text-ink">
             <ArrowIcon size={18} />
           </span>
         </span>
@@ -253,10 +253,10 @@ export function DealBand({ deal }: { deal: ProductSummary }) {
   const off = discountPercent(deal.price, deal.mrp);
   return (
     <section className="shell pb-24 sm:pb-32">
-      <Reveal className="overflow-hidden rounded-3xl bg-surface">
+      <Reveal className="overflow-hidden rounded-3xl bg-linear-to-br from-surface to-surface-2">
         <div className="grid grid-cols-1 items-center gap-10 p-7 sm:p-12 lg:grid-cols-2 lg:p-16">
           <div>
-            <Eyebrow className="text-sale">Deal of the week</Eyebrow>
+            <Eyebrow>Deal of the week</Eyebrow>
             <h2 className="mt-3 text-balance text-3xl font-semibold leading-[1.1] tracking-tight sm:text-[2.75rem]">
               {deal.name} at {off}% off.
             </h2>
@@ -275,7 +275,7 @@ export function DealBand({ deal }: { deal: ProductSummary }) {
                 Grab it for {formatINR(deal.price)}
               </CtaLink>
               <p className="text-sm text-muted">
-                You keep <span className="font-semibold text-sale">{formatINR(deal.mrp - deal.price)}</span>
+                You keep <span className="font-semibold text-accent">{formatINR(deal.mrp - deal.price)}</span>
               </p>
             </div>
           </div>
@@ -292,7 +292,7 @@ export function DealBand({ deal }: { deal: ProductSummary }) {
               sizes="(min-width: 1024px) 45vw, 100vw"
               className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105"
             />
-            <span className="absolute left-5 top-5 rounded-full bg-deal px-4 py-2 text-sm font-semibold text-ink">
+            <span className="absolute left-5 top-5 rounded-full bg-action px-4 py-2 text-sm font-semibold text-accent-on-dark">
               Save {formatINR(deal.mrp - deal.price)}
             </span>
           </Link>
@@ -343,17 +343,17 @@ export function Process() {
               <AmbientVideo
                 src="/media/video/lab.mp4"
                 poster="/media/video/lab.jpg"
-                className="absolute inset-0 size-full object-cover"
+                className="absolute inset-0 size-full object-cover saturate-50"
               />
-              <span className="glass absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-white/70 px-3.5 py-1.5 text-sm shadow-lg shadow-black/10">
+              <span className="glass absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-white/70 px-3.5 py-1.5 text-sm shadow-lg shadow-ink/10">
                 <span className="relative flex size-2">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-75" />
-                  <span className="relative inline-flex size-2 rounded-full bg-brand" />
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-fill opacity-75" />
+                  <span className="relative inline-flex size-2 rounded-full bg-accent-fill" />
                 </span>
                 Board-level diagnostics
               </span>
             </div>
-            <div className="absolute -bottom-8 -right-3 hidden aspect-video w-52 overflow-hidden rounded-2xl border-4 border-canvas shadow-xl shadow-black/15 sm:block">
+            <div className="absolute -bottom-8 -right-3 hidden aspect-video w-52 overflow-hidden rounded-2xl border-4 border-canvas shadow-xl shadow-ink/15 sm:block">
               <AmbientVideo
                 src="/media/video/workshop.mp4"
                 poster="/media/video/workshop.jpg"
@@ -366,9 +366,9 @@ export function Process() {
         <Stagger as="ol" className="space-y-4">
           {STEPS.map(({ Icon, title, body }, i) => (
             <StaggerItem as="li" key={title}>
-              <IconHover className="group flex gap-6 rounded-2xl border border-line bg-canvas p-7 transition-colors hover:border-brand/40 sm:p-8">
+              <IconHover className="group flex gap-6 rounded-2xl border border-line bg-canvas p-7 transition-colors hover:border-accent-fill sm:p-8">
                 <span className="flex flex-col items-center gap-3">
-                  <span className="grid size-14 place-items-center rounded-2xl bg-ink text-white">
+                  <span className="grid size-14 place-items-center rounded-2xl bg-action text-accent-on-dark">
                     <Icon size={26} playOnView strokeWidth={1.8} />
                   </span>
                   <span className="text-xs font-semibold text-subtle tabular-nums">0{i + 1}</span>
@@ -445,10 +445,10 @@ export function Grades() {
           <StaggerItem key={g.grade}>
             <article className="h-full rounded-2xl bg-surface p-8 sm:p-10">
               <div className="flex items-start justify-between">
-                <span className="text-7xl font-semibold tracking-tighter text-brand">{g.grade}</span>
+                <span className="text-7xl font-semibold tracking-tighter">{g.grade}</span>
                 <Link
                   href={`/shop?grade=${encodeURIComponent(g.grade)}`}
-                  className="rounded-full border border-line-strong bg-canvas px-4 py-2 text-sm transition-colors hover:border-brand hover:text-brand"
+                  className="rounded-full border border-line-strong bg-canvas px-4 py-2 text-sm transition-colors hover:border-ink"
                 >
                   Shop grade {g.grade}
                 </Link>
@@ -462,7 +462,7 @@ export function Grades() {
                     {Array.from({ length: 5 }, (_, i) => (
                       <span
                         key={i}
-                        className={i < g.look ? "h-1.5 w-6 rounded-full bg-brand" : "h-1.5 w-6 rounded-full bg-black/10"}
+                        className={i < g.look ? "h-1.5 w-6 rounded-full bg-accent-fill" : "h-1.5 w-6 rounded-full bg-ink/10"}
                       />
                     ))}
                   </dd>
@@ -526,7 +526,7 @@ export function Services() {
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent" />
             <p className="absolute inset-x-6 bottom-6 text-lg font-medium text-white">
               Fleets of 5 to 500, configured and delivered together.
             </p>
@@ -541,14 +541,14 @@ export function Services() {
                   href={href}
                   className="group flex flex-col gap-6 rounded-2xl bg-surface p-7 transition-colors hover:bg-surface-2 sm:flex-row sm:items-center sm:p-8"
                 >
-                  <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-canvas text-brand shadow-sm transition-colors group-hover:bg-brand group-hover:text-white">
+                  <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-canvas text-accent shadow-sm transition-colors group-hover:bg-action group-hover:text-accent-on-dark">
                     <Icon size={30} />
                   </span>
                   <span className="flex-1">
                     <span className="block text-2xl font-medium tracking-tight">{title}</span>
                     <span className="mt-1.5 block leading-relaxed text-muted">{body}</span>
                   </span>
-                  <span className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-brand">
+                  <span className="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-accent">
                     {cta} <ArrowIcon size={18} />
                   </span>
                 </Link>
@@ -601,7 +601,7 @@ const REVIEWS = [
 function ReviewCard({ review }: { review: (typeof REVIEWS)[number] }) {
   return (
     <figure className="ml-5 w-[340px] shrink-0 rounded-2xl border border-line bg-canvas p-7 sm:w-[400px]">
-      <div className="flex gap-1 text-star" aria-label="5 out of 5 stars">
+      <div className="flex gap-1 text-accent-fill" aria-label="5 out of 5 stars">
         {Array.from({ length: 5 }, (_, i) => (
           <StarGlyph key={i} size={15} />
         ))}
@@ -635,7 +635,7 @@ export function Reviews() {
           >
             <span className="text-5xl font-semibold tracking-tighter">{site.rating.value}</span>
             <span>
-              <span className="flex gap-1 text-star">
+              <span className="flex gap-1 text-accent-fill">
                 {Array.from({ length: 5 }, (_, i) => (
                   <StarGlyph key={i} size={16} />
                 ))}
@@ -685,11 +685,11 @@ export function Store() {
 
           <ul className="space-y-5">
             <IconHover as="li" className="flex gap-4">
-              <MapPinIcon size={22} className="mt-0.5 text-brand" />
+              <MapPinIcon size={22} className="mt-0.5 text-accent" />
               <span className="leading-relaxed text-muted">{fullAddress}</span>
             </IconHover>
             <IconHover as="li" className="flex gap-4">
-              <ClockIcon size={22} className="mt-0.5 text-brand" />
+              <ClockIcon size={22} className="mt-0.5 text-accent" />
               <span className="text-muted">
                 {site.hours.label}
                 <span className="block text-ink">
@@ -699,8 +699,8 @@ export function Store() {
             </IconHover>
             {site.phones.map((phone) => (
               <IconHover as="li" key={phone.tel}>
-                <a href={`tel:${phone.tel}`} className="flex gap-4 hover:text-brand">
-                  <PhoneIcon size={22} className="mt-0.5 text-brand" />
+                <a href={`tel:${phone.tel}`} className="flex gap-4 hover:text-accent">
+                  <PhoneIcon size={22} className="mt-0.5 text-accent" />
                   <span>
                     <span className="block text-sm text-muted">{phone.label}</span>
                     <span className="tabular-nums">{phone.display}</span>
@@ -721,7 +721,7 @@ export function Store() {
                 rel="noopener noreferrer"
                 className={buttonClass("ghost", "md", "w-full")}
               >
-                <ChatIcon size={18} className="text-brand" /> WhatsApp us
+                <ChatIcon size={18} className="text-accent" /> WhatsApp us
               </a>
             </IconHover>
           </div>
@@ -770,7 +770,7 @@ export function FaqSection() {
           />
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={`tel:${site.phones[0].tel}`} className={buttonClass("secondary", "md")}>
-              <PhoneIcon size={18} className="text-brand" /> {site.phones[0].display}
+              <PhoneIcon size={18} className="text-accent" /> {site.phones[0].display}
             </a>
           </div>
         </Reveal>
@@ -785,7 +785,7 @@ export function FaqSection() {
 export function Newsletter() {
   return (
     <section className="shell">
-      <Reveal className="overflow-hidden rounded-3xl bg-brand-soft px-7 py-14 sm:px-14 sm:py-20">
+      <Reveal className="overflow-hidden rounded-3xl bg-linear-to-br from-surface to-surface-2 px-7 py-14 sm:px-14 sm:py-20">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
           <div>
             <h2 className="text-balance text-3xl font-semibold leading-[1.1] tracking-tight sm:text-[2.75rem]">
